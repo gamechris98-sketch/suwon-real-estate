@@ -1,11 +1,11 @@
-# GitHub Actions workflow for automatic pipeline and GitHub Pages deployment
-name: CI/CD Pipeline
+# GitHub Actions workflow for lightweight static GitHub Pages deployment
+# Data collection & ML training are handled by update_data.yml (avoiding redundant runs)
+name: Deploy to GitHub Pages
 
 on:
   push:
     branches: [main]
-  schedule:
-    - cron: '0 2 * * *'  # Run daily at 02:00 UTC
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build-and-deploy:
+  deploy:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
@@ -25,22 +25,6 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          fetch-depth: 0
-
-      - name: Set up Python
-        uses: actions/setup-python@v5
-        with:
-          python-version: '3.11'
-
-      - name: Install dependencies
-        run: |
-          python -m pip install --upgrade pip
-          pip install -r requirements.txt
-
-      - name: Run data pipeline
-        run: |
-          python run_pipeline.py
 
       - name: Upload site artifact
         uses: actions/upload-pages-artifact@v3

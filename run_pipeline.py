@@ -48,6 +48,12 @@ def main():
     if not run_step("python build_real_estate.py", "Data Scraping and Pre-analysis Update"):
         print("\n[ERROR] Pipeline aborted due to Step 1 failure.")
         sys.exit(1)
+
+    # Step 1.5: Re-inject Pioneer District & Gwonseon comparison metadata into real_estate_data.js
+    if os.path.exists("upgrade_site_data.py") and os.path.exists("monthly_comparison.json"):
+        if not run_step("python upgrade_site_data.py", "Inject Pioneer District & Gwonseon Comparison Metadata"):
+            print("\n[ERROR] Pipeline aborted due to Step 1.5 failure.")
+            sys.exit(1)
         
     # Step 2: Run ml_pipeline.py to run Scikit-Learn & PyTorch ML/DL models
     if not run_step("python ml_pipeline.py", "ML and Deep Learning Model Training/Prediction"):

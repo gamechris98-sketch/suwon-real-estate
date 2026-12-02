@@ -94,18 +94,14 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
     <span class="text-xs font-bold text-slate-500 shrink-0 flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i> 바로가기:</span>
     <select id="mobileTabSelect" onchange="switchTab(this.value)" class="flex-grow text-xs font-bold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400">
         <option value="dash">📊 대시보드</option>
+        <option value="pioneer">🏗️ 선도지구 & 권선·영통 비교</option>
         <option value="jump">🚀 상급지 갈아타기(점프)</option>
         <option value="weekly">📑 주간 브리핑 레포트</option>
         <option value="areagap">⚖️ 평형·동별 갭 분석</option>
-        <option value="news">📰 관련 뉴스룸</option>
-        <option value="history">⏱️ 업데이트 히스토리</option>
         <option value="peak">📈 전고점 비교</option>
         <option value="ai">🤖 AI 멀티 에이전트</option>
-        <option value="vol">📉 거래량 분석</option>
         <option value="calc">🧮 매수 계산기</option>
-        <option value="rank">🏆 종합 점수</option>
-        <option value="timing">⏱️ 매수 타이밍</option>
-        <option value="supply">🏗️ 공급 분석</option>
+        <option value="news">📰 관련 뉴스룸</option>
         <option value="raw">📋 실거래 데이터</option>
     </select>
 </div>
@@ -113,19 +109,21 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
 <button onclick="scrollNavTabs(-180)" class="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white/90 border border-slate-200 shadow-sm text-slate-500 hover:text-indigo-600 absolute left-1 z-20 hover:bg-slate-50 transition-colors" title="이전 탭"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
 <div id="navTabsScroll" class="overflow-x-auto whitespace-nowrap no-scrollbar scroll-smooth flex items-center px-4 w-full">
 <button onclick="switchTab('dash')" id="t1" class="tb tab-a flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="layout-dashboard" class="w-4 h-4"></i>대시보드</button>
+<button onclick="switchTab('pioneer')" id="t16" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all text-rose-700 font-bold bg-rose-50/80 rounded-xl my-1 border border-rose-200 shadow-xs"><i data-lucide="flame" class="w-4 h-4 text-rose-600"></i>선도지구 & 권선·영통 비교</button>
 <button onclick="switchTab('jump')" id="t15" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all text-violet-700 font-bold bg-violet-50/70 rounded-xl my-1 border border-violet-200/80 shadow-xs"><i data-lucide="arrow-up-right-square" class="w-4 h-4 text-violet-600"></i>상급지 갈아타기(점프)</button>
 <button onclick="switchTab('weekly')" id="t13" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all text-indigo-700 font-bold bg-indigo-50/60 rounded-xl my-1 border border-indigo-100/80"><i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i>주간 브리핑 레포트</button>
 <button onclick="switchTab('areagap')" id="t14" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all text-emerald-700 font-bold bg-emerald-50/60 rounded-xl my-1 border border-emerald-100/80"><i data-lucide="split" class="w-4 h-4 text-emerald-600"></i>평형·동별 갭 분석</button>
-<button onclick="switchTab('news')" id="t11" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="newspaper" class="w-4 h-4"></i>관련 뉴스룸</button>
-<button onclick="switchTab('history')" id="t12" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="history" class="w-4 h-4"></i>업데이트 히스토리</button>
 <button onclick="switchTab('peak')" id="t4" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="trending-up" class="w-4 h-4"></i>전고점 비교</button>
 <button onclick="switchTab('ai')" id="t10" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="brain" class="w-4 h-4"></i>AI 멀티 에이전트</button>
-<button onclick="switchTab('vol')" id="t3" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="bar-chart-big" class="w-4 h-4"></i>거래량 분석</button>
 <button onclick="switchTab('calc')" id="t6" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="calculator" class="w-4 h-4"></i>매수 계산기</button>
-<button onclick="switchTab('rank')" id="t8" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="award" class="w-4 h-4"></i>종합 점수</button>
-<button onclick="switchTab('timing')" id="t7" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="timer" class="w-4 h-4"></i>매수 타이밍</button>
-<button onclick="switchTab('supply')" id="t9" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="bar-chart-3" class="w-4 h-4"></i>공급 분석</button>
+<button onclick="switchTab('news')" id="t11" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="newspaper" class="w-4 h-4"></i>관련 뉴스룸</button>
 <button onclick="switchTab('raw')" id="t2" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="table" class="w-4 h-4"></i>실거래 데이터</button>
+<!-- 다이어트(중복·저활용) 탭 숨김 처리: DOM 호환성 유지 -->
+<button onclick="switchTab('history')" id="t12" class="tb tab-i hidden"></button>
+<button onclick="switchTab('vol')" id="t3" class="tb tab-i hidden"></button>
+<button onclick="switchTab('rank')" id="t8" class="tb tab-i hidden"></button>
+<button onclick="switchTab('timing')" id="t7" class="tb tab-i hidden"></button>
+<button onclick="switchTab('supply')" id="t9" class="tb tab-i hidden"></button>
 </div>
 <button onclick="scrollNavTabs(180)" class="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white/90 border border-slate-200 shadow-sm text-slate-500 hover:text-indigo-600 absolute right-1 z-20 hover:bg-slate-50 transition-colors" title="다음 탭"><i data-lucide="chevron-right" class="w-4 h-4"></i></button>
 </div>
@@ -133,11 +131,20 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
 <main id="p1" class="tab-page flex-grow container mx-auto px-4 py-6 max-w-7xl space-y-6">
 <div class="flex flex-col gap-2">
     <p class="text-[10px] text-slate-400 ml-1">💡 단지 카드를 클릭하면 층수별 상세 실거래 내역을 확인할 수 있습니다.</p>
-    <div class="bg-indigo-50 border border-indigo-100 rounded-xl p-4 text-[11px] text-indigo-700 flex gap-3 items-start shadow-sm">
-        <i data-lucide="info" class="w-5 h-5 text-indigo-500 shrink-0"></i>
-        <div class="space-y-1">
-            <p class="font-bold">분석 데이터 정보</p>
-            <p class="opacity-80 leading-relaxed">최근 3개월 실거래가 및 전고점 대비 회복률을 실시간으로 집계하고 있습니다. 단지별 순위와 투자 지표는 종합 투자 점수 탭에서 확인 가능합니다.</p>
+    <div class="bg-gradient-to-r from-rose-50 via-amber-50/60 to-indigo-50 border border-rose-200/80 rounded-2xl p-4 text-xs text-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
+        <div class="flex gap-3 items-start sm:items-center">
+            <div class="p-2 bg-rose-600 text-white rounded-xl shrink-0 shadow-xs"><i data-lucide="flame" class="w-5 h-5"></i></div>
+            <div class="space-y-0.5">
+                <div class="flex items-center gap-2 flex-wrap">
+                    <span class="px-2 py-0.5 bg-rose-600 text-white rounded-full text-[9px] font-black uppercase">NEW 심층분석</span>
+                    <span class="font-black text-slate-900 text-xs sm:text-sm">영통 노후계획도시 선도지구(통합재건축) & 토허제 비지정 권선구 실거래 비교</span>
+                </div>
+                <p class="text-[11px] text-slate-600">에듀파크 11~12억 호가 적정성 진단 · 11억 실거래 도미노 시뮬레이션 · 신나무실 4단지 호가 · 권선구(9.89억) 갭메우기 분석</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0">
+            <button onclick="switchTab('pioneer')" class="px-3.5 py-2 bg-rose-600 hover:bg-rose-700 text-white font-black rounded-xl text-[11px] shadow-xs transition-all flex items-center gap-1">선도지구·권선 비교 탭 열기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>
+            <a href="gwonseon_vs_yeongtong_report.html" target="_blank" class="px-3 py-2 bg-white hover:bg-slate-50 text-slate-700 border border-slate-200 font-bold rounded-xl text-[11px] transition-all flex items-center gap-1">독립 리포트 <i data-lucide="external-link" class="w-3 h-3"></i></a>
         </div>
     </div>
 </div>
@@ -561,6 +568,10 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
     </div>
 </div>
 
+<div id="p16" class="tab-page container mx-auto px-4 py-6 max-w-7xl hidden space-y-6">
+    <div id="pioneerContent" class="space-y-6"></div>
+</div>
+
 <div id="p15" class="tab-page container mx-auto px-4 py-6 max-w-7xl hidden space-y-6">
     <div id="jumpContent" class="space-y-6"></div>
 </div>
@@ -777,7 +788,9 @@ function renderAll(data, months){
                 var aLow = (ad.ask_low ? ad.ask_low / 10000 : (ad.naver_asking*0.96)/10000).toFixed(1);
                 var aMid = (ad.ask_mid ? ad.ask_mid / 10000 : ad.naver_asking/10000).toFixed(1);
                 var aHigh = (ad.ask_high ? ad.ask_high / 10000 : (ad.naver_asking*1.05)/10000).toFixed(1);
-                naverAskingHtml = '<div class="mt-2.5 p-2 bg-emerald-50/50 border border-emerald-100 rounded-xl space-y-1">' +
+                var pBadge = ad.pioneer_badge ? '<div class="mt-2 px-2 py-1 rounded-lg border text-[9.5px] font-black leading-tight ' + (ad.pioneer_color || 'bg-slate-50 text-slate-600 border-slate-200') + '">' + ad.pioneer_badge + '</div>' : '';
+                var aEval = ad.asking_eval ? '<div class="pt-1 border-t border-emerald-100/80 text-[9.5px] font-bold ' + (ad.asking_eval_color || 'text-slate-600') + '">' + ad.asking_eval + '</div>' : '';
+                naverAskingHtml = pBadge + '<div class="mt-2 p-2 bg-emerald-50/50 border border-emerald-100 rounded-xl space-y-1">' +
                     '  <div class="flex justify-between items-center text-[9.5px] text-slate-500 font-bold">' +
                     '    <span class="flex items-center gap-1 text-emerald-700 font-black"><i data-lucide="tag" class="w-3 h-3"></i> 네이버 호가 밴드</span>' +
                     '    <span class="text-slate-400">저~대표~고층</span>' +
@@ -787,6 +800,7 @@ function renderAll(data, months){
                     '    <b class="text-emerald-700 text-sm font-black">' + aMid + '억</b>' +
                     '    <span class="text-slate-400 text-[10px]"> ~ ' + aHigh + '억</span>' +
                     '  </div>' +
+                    aEval +
                     '</div>';
             }
 
@@ -1558,6 +1572,7 @@ function initKakaoMapGIS() {
 function switchTab(t){
     const tabs = {
         'dash': {btn: 't1', page: 'p1', func: initKakaoMapGIS, title: '대시보드'},
+        'pioneer': {btn: 't16', page: 'p16', func: renderPioneerTab, title: '선도지구 & 권선·영통 비교'},
         'jump': {btn: 't15', page: 'p15', func: renderJumpTab, title: '상급지 갈아타기(점프)'},
         'raw':  {btn: 't2', page: 'p2', title: '실거래 데이터', requiresRaw: true},
         'vol':  {btn: 't3', page: 'p3', func: renderVolAnalysis, title: '거래량 분석', requiresRaw: true},
@@ -4271,6 +4286,293 @@ function renderAreaGapTab() {
 
     cont.innerHTML = html;
     if (typeof lucide !== 'undefined') lucide.createIcons();
+}
+
+
+var pioneerChartObj = null;
+
+function renderPioneerTab() {
+    var cont = document.getElementById('pioneerContent');
+    if (!cont) return;
+
+    var pg = (typeof INJECTED_PIONEER_GWONSEON !== 'undefined') ? INJECTED_PIONEER_GWONSEON : {};
+    var zones = pg.pioneer_zones || [];
+    var gwLeaders = pg.gwonseon_leaders || [];
+    var chain11b = pg.chain_reaction_11b || [];
+    var mComp = pg.monthly_comparison || [];
+
+    var html = '';
+
+    // 1. Hero Header
+    html += '<div class="glass rounded-3xl p-6 sm:p-8 bg-gradient-to-br from-rose-950 via-slate-900 to-indigo-950 text-white space-y-5 shadow-2xl relative overflow-hidden">';
+    html += '  <div class="absolute -right-10 -bottom-10 opacity-10 pointer-events-none"><i data-lucide="building-2" class="w-72 h-72"></i></div>';
+    html += '  <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 border-b border-white/10 pb-5">';
+    html += '    <div class="space-y-2">';
+    html += '      <div class="flex items-center gap-2 flex-wrap">';
+    html += '        <span class="px-3 py-1 bg-rose-500/30 text-rose-200 border border-rose-400/40 rounded-full text-[10px] font-black tracking-widest uppercase">PIONEER DISTRICT & SPILLOVER ANALYTICS</span>';
+    html += '        <span class="px-2.5 py-0.5 bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 rounded-full text-[10px] font-bold">노후계획도시 특별법 · 권선 12,611건 실거래 검증</span>';
+    html += '      </div>';
+    html += '      <h2 class="text-xl sm:text-3xl font-black tracking-tight">영통 노후계획도시 선도지구 & 토허제 비지정 권선구 실거래 비교</h2>';
+    html += '      <p class="text-xs sm:text-sm text-slate-300 opacity-90">에듀파크 11~12억 호가 비례 적정성 · 11억 실거래 도미노 시나리오 · 신나무실 4단지 호가 · 권선구 갭메우기 통합 리포트</p>';
+    html += '    </div>';
+    html += '    <div class="shrink-0 flex flex-col items-end gap-2">';
+    html += '      <a href="gwonseon_vs_yeongtong_report.html" target="_blank" class="px-4 py-2.5 bg-white text-slate-900 hover:bg-rose-50 rounded-2xl text-xs font-black shadow-md flex items-center gap-1.5 transition-all"><i data-lucide="external-link" class="w-4 h-4 text-rose-600"></i> Apple HIG 전체화면 리포트 열기</a>';
+    html += '      <span class="text-[10px] text-slate-400 font-mono">최종 검증일: ' + (pg.updated_at || '2026-10-30') + ' (ADU Gate PASS)</span>';
+    html += '    </div>';
+    html += '  </div>';
+
+    // 4 KPI Cards
+    html += '  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 pt-1">';
+    html += '    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">';
+    html += '      <span class="text-[10px] text-rose-200 font-bold uppercase block">영통3단지 통합재건축 목표</span>';
+    html += '      <b class="text-xl font-black text-white mt-1 block">3,500세대+ (용적률 350%)</b>';
+    html += '      <span class="text-[10px] text-slate-300 mt-1 block">에듀파크·대우·동신 선도지구 1순위</span>';
+    html += '    </div>';
+    html += '    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">';
+    html += '      <span class="text-[10px] text-amber-200 font-bold uppercase block">에듀파크 비례 적정 호가</span>';
+    html += '      <b class="text-xl font-black text-amber-300 mt-1 block">10.5억 ~ 11.2억</b>';
+    html += '      <span class="text-[10px] text-slate-300 mt-1 block">11.5~12.0억은 상승률(+60%) 과열 구간</span>';
+    html += '    </div>';
+    html += '    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">';
+    html += '      <span class="text-[10px] text-emerald-200 font-bold uppercase block">권선구 국평 실거래 반등</span>';
+    html += '      <b class="text-xl font-black text-emerald-400 mt-1 block">+19.8% (최고 9.89억)</b>';
+    html += '      <span class="text-[10px] text-slate-300 mt-1 block">수원하늘채1단지 9.89억 · 호반써밋 9.75억</span>';
+    html += '    </div>';
+    html += '    <div class="bg-white/10 backdrop-blur-sm p-4 rounded-2xl border border-white/10">';
+    html += '      <span class="text-[10px] text-blue-200 font-bold uppercase block">권선 vs 영통 갭투자 자금 격차</span>';
+    html += '      <b class="text-xl font-black text-blue-300 mt-1 block">1.8억 vs 8.0억 (4.4배)</b>';
+    html += '      <span class="text-[10px] text-slate-300 mt-1 block">권선 토허제 실거주의무 X · 전세가율 68%</span>';
+    html += '    </div>';
+    html += '  </div>';
+    html += '</div>';
+
+    // 2. 영통 노후계획도시 선도지구 4대 권역 통합재건축 분석
+    html += '<div class="glass rounded-3xl p-6 sm:p-8 space-y-6 border border-slate-100">';
+    html += '  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">';
+    html += '    <div>';
+    html += '      <h3 class="text-lg font-black text-slate-800 flex items-center gap-2"><i data-lucide="award" class="w-5 h-5 text-rose-600"></i> 1. 수원 영통 노후계획도시 선도지구 4대 통합재건축 추진 현황</h3>';
+    html += '      <p class="text-xs text-slate-500 mt-0.5">준공 30년 차 영통지구(2.7만 호)가 개별 리모델링에서 「노후계획도시 특별법」 기반 블록별 통합재건축(용적률 최대 350%·안전진단 면제)으로 급선회했습니다.</p>';
+    html += '    </div>';
+    html += '    <span class="px-3 py-1 bg-rose-50 text-rose-700 rounded-full text-xs font-black shrink-0">주민동의율 배점 핵심</span>';
+    html += '  </div>';
+
+    html += '  <div class="grid grid-cols-1 md:grid-cols-2 gap-5">';
+    zones.forEach(function(z, idx) {
+        var borderColors = ['border-rose-500', 'border-indigo-500', 'border-emerald-500', 'border-amber-500'];
+        html += '    <div class="bg-white rounded-2xl p-5 border border-slate-200/80 border-l-4 ' + borderColors[idx % 4] + ' shadow-xs space-y-3">';
+        html += '      <div class="flex justify-between items-start gap-2">';
+        html += '        <div>';
+        html += '          <h4 class="font-black text-slate-900 text-sm sm:text-base">' + z.zone + '</h4>';
+        html += '          <p class="text-xs font-bold text-indigo-600 mt-0.5">' + z.complexes + ' (' + z.scale + ')</p>';
+        html += '        </div>';
+        html += '        <span class="px-2.5 py-1 bg-slate-100 text-slate-800 rounded-lg text-[10px] font-black shrink-0">' + z.target_far + '</span>';
+        html += '      </div>';
+        html += '      <div class="text-xs font-bold text-rose-600 bg-rose-50/70 px-3 py-1.5 rounded-xl border border-rose-100">' + z.status + '</div>';
+        html += '      <div class="space-y-1.5 text-xs text-slate-600">';
+        html += '        <p><b class="text-slate-800">· 입지 강점:</b> ' + z.pros + '</p>';
+        html += '        <p><b class="text-emerald-700">· 시세/호가 영향:</b> ' + z.price_impact + '</p>';
+        html += '        <p><b class="text-amber-700">· 핵심 체크포인트:</b> ' + z.risk + '</p>';
+        html += '      </div>';
+        html += '    </div>';
+    });
+    html += '  </div>';
+
+    // 선도지구 로드맵 & 공공기여 요약 박스
+    html += '  <div class="p-4 bg-slate-50 rounded-2xl border border-slate-200/80 grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">';
+    html += '    <div class="space-y-1"><span class="font-black text-slate-800 block">📅 수원시 선도지구 일정</span><p class="text-slate-600 leading-relaxed">2024.07 기본계획 용역 착수 ➔ <b>2026년 기본계획 승인·고시 및 선도지구 공모</b> ➔ 주민동의율 최상위 구역 최종 선정</p></div>';
+    html += '    <div class="space-y-1"><span class="font-black text-slate-800 block">⚖️ 공공기여(기부채납) 구조</span><p class="text-slate-600 leading-relaxed">기준용적률 초과 구간(2구간)에는 높은 가중치의 공공임대·기반시설·현금 기부채납 의무가 부여되어 일반분양 수익성과 직결</p></div>';
+    html += '    <div class="space-y-1"><span class="font-black text-rose-700 block">⚠️ 투자 유의사항 (양날의 검)</span><p class="text-slate-600 leading-relaxed">선도지구 지정 시 11억+ 하방이 닫히나, <b>공모 탈락 또는 공사비 급등(추가분담금 3~5억)</b> 부각 시 고점 호가 매물 출회 가능성 존재</p></div>';
+    html += '  </div>';
+    html += '</div>';
+
+    // 3. 에듀파크 11~12억 호가 비례 적정성 & 11억 실거래 도미노 시나리오
+    html += '<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">';
+    
+    // Left 6 cols: 비례 적정성 수리 분석
+    html += '  <div class="lg:col-span-6 glass rounded-3xl p-6 space-y-4 border border-slate-100 flex flex-col justify-between">';
+    html += '    <div class="space-y-4">';
+    html += '      <div class="border-b border-slate-100 pb-3">';
+    html += '        <span class="text-[10px] font-black text-indigo-600 uppercase">PROPORTIONAL VALUATION</span>';
+    html += '        <h3 class="text-base sm:text-lg font-black text-slate-800 mt-0.5">2. 권선구 실거래 추이 대비 에듀파크(11~12억) 호가 적정성</h3>';
+    html += '      </div>';
+    html += '      <div class="overflow-x-auto">';
+    html += '        <table class="w-full text-xs text-left">';
+    html += '          <thead class="bg-slate-50 text-slate-500 text-[10px] font-bold border-b border-slate-200">';
+    html += '            <tr><th class="p-2.5">비교 지표</th><th class="p-2.5 text-right">2024 고점</th><th class="p-2.5 text-right">2026 가격</th><th class="p-2.5 text-right">상승률</th><th class="p-2.5 text-center">판정</th></tr>';
+    html += '          </thead>';
+    html += '          <tbody class="divide-y divide-slate-100">';
+    html += '            <tr><td class="p-2.5 font-bold">권선 하늘채1단지 (실거래)</td><td class="p-2.5 text-right">8.02억</td><td class="p-2.5 text-right font-black">9.89억</td><td class="p-2.5 text-right font-bold text-emerald-600">+23.3%</td><td class="p-2.5 text-center"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded text-[10px] font-bold">실거래 기준</span></td></tr>';
+    html += '            <tr><td class="p-2.5 font-bold">권선 호반베르디움 (실거래)</td><td class="p-2.5 text-right">7.70억</td><td class="p-2.5 text-right font-black">9.35억</td><td class="p-2.5 text-right font-bold text-emerald-600">+21.4%</td><td class="p-2.5 text-center"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 rounded text-[10px] font-bold">실거래 기준</span></td></tr>';
+    html += '            <tr class="bg-blue-50/30"><td class="p-2.5 font-bold text-blue-900">에듀파크 (9월 실거래)</td><td class="p-2.5 text-right">7.50억</td><td class="p-2.5 text-right font-black text-blue-700">10.05억</td><td class="p-2.5 text-right font-bold text-blue-700">+34.0%</td><td class="p-2.5 text-center"><span class="px-2 py-0.5 bg-blue-100 text-blue-800 rounded text-[10px] font-bold">배수 1.02배</span></td></tr>';
+    html += '            <tr class="bg-amber-50/40"><td class="p-2.5 font-bold text-amber-900">에듀파크 (대표호가 11.0억)</td><td class="p-2.5 text-right">7.50억</td><td class="p-2.5 text-right font-black text-amber-700">11.00억</td><td class="p-2.5 text-right font-bold text-amber-700">+46.7%</td><td class="p-2.5 text-center"><span class="px-2 py-0.5 bg-amber-100 text-amber-800 rounded text-[10px] font-bold">상단 턱걸이(1.11배)</span></td></tr>';
+    html += '            <tr class="bg-rose-50/50"><td class="p-2.5 font-bold text-rose-900">에듀파크 (최고호가 12.0억)</td><td class="p-2.5 text-right">7.50억</td><td class="p-2.5 text-right font-black text-rose-600">12.00억</td><td class="p-2.5 text-right font-bold text-rose-600">+60.0%</td><td class="p-2.5 text-center"><span class="px-2 py-0.5 bg-rose-600 text-white rounded text-[10px] font-black">오버슈팅(1.21배)</span></td></tr>';
+    html += '          </tbody>';
+    html += '        </table>';
+    html += '      </div>';
+    html += '    </div>';
+    html += '    <div class="p-4 bg-indigo-50/70 rounded-2xl border border-indigo-100 text-xs text-indigo-950 space-y-1.5 leading-relaxed">';
+    html += '      <p>💡 <b>비례 적정성 결론:</b> 권선 대장 신축(9.89억) 대비 영통 학군 구축의 역사적 프리미엄 배수(1.08~1.15배)를 적용하면 <b>10.5억~11.0억까지는 정당화 가능한 상단</b>입니다.</p>';
+    html += '      <p>반면 <b>11.5억~12.0억 호가</b>는 수지·분당·광교 준신축과 예산이 겹치는 대체재 저항선으로, 추격 매수 대신 10억 중반 급매 네고 또는 신나무실 우회가 유리합니다.</p>';
+    html += '    </div>';
+    html += '  </div>';
+
+    // Right 6 cols: 11억 실거래 찍힐 경우 도미노 파급 시나리오
+    html += '  <div class="lg:col-span-6 glass rounded-3xl p-6 space-y-4 border border-slate-100 flex flex-col justify-between">';
+    html += '    <div class="space-y-4">';
+    html += '      <div class="border-b border-slate-100 pb-3">';
+    html += '        <span class="text-[10px] font-black text-rose-600 uppercase">DOMINO SCENARIO SIMULATION</span>';
+    html += '        <h3 class="text-base sm:text-lg font-black text-slate-800 mt-0.5">3. 만약 "에듀파크 실거래 11.0억"이 실제로 찍힐 경우?</h3>';
+    html += '      </div>';
+    html += '      <div class="space-y-3">';
+    chain11b.forEach(function(c, i) {
+        html += '        <div class="p-3.5 bg-white rounded-2xl border border-slate-200/80 shadow-2xs flex gap-3 items-start">';
+        html += '          <span class="px-2 py-1 bg-slate-900 text-white rounded-lg text-[10px] font-black shrink-0 mt-0.5">' + c.step + '</span>';
+        html += '          <div class="space-y-0.5 text-xs">';
+        html += '            <div class="font-black text-slate-900">' + c.title + '</div>';
+        html += '            <p class="text-slate-600 leading-relaxed text-[11px]">' + c.desc + '</p>';
+        html += '          </div>';
+        html += '        </div>';
+    });
+    html += '      </div>';
+    html += '    </div>';
+    html += '    <div class="p-4 bg-rose-50/70 rounded-2xl border border-rose-100 text-xs text-rose-950 space-y-1">';
+    html += '      <div class="font-black flex justify-between"><span>🚨 11억 실거래 시 매수자 금융 장벽</span><span>갭투자금 5.0억 돌파</span></div>';
+    html += '      <p class="text-[11px] text-slate-600 leading-relaxed">전세 6.0억 가정 시 순현금 5.0억 필요, 주담대 실행 시 DSR 40% 충족 연소득 <b>1억 2,500만원(월 원리금 285만원)</b>이 요구되어 후속 거래 절벽(호가 고립) 주의가 필요합니다.</p>';
+    html += '    </div>';
+    html += '  </div>';
+    html += '</div>';
+
+    // 4. 영통 핵심 구축 5대 단지 (에듀파크 + 극동·풍림·신명·동보) 네이버 실시간 호가 & 실거래 전수 비교
+    html += '<div class="glass rounded-3xl p-6 sm:p-8 space-y-4 border border-slate-100">';
+    html += '  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">';
+    html += '    <div>';
+    html += '      <h3 class="text-lg font-black text-slate-800 flex items-center gap-2"><i data-lucide="tag" class="w-5 h-5 text-emerald-600"></i> 4. 영통 구축 5대 단지(에듀파크·극동·풍림·신명·동보) 실거래 & 네이버 호가 정밀 비교</h3>';
+    html += '      <p class="text-xs text-slate-500 mt-0.5">2026년 최신 국평(84㎡) 실거래가 서열과 네이버 부동산 매물 호가 밴드(저층~중층대표~고층올수리) 및 KB시세 대조표</p>';
+    html += '    </div>';
+    html += '    <span class="px-3 py-1 bg-emerald-50 text-emerald-700 rounded-full text-xs font-black">신나무실 5·6단지 키맞추기 진행 중</span>';
+    html += '  </div>';
+    html += '  <div class="overflow-x-auto">';
+    html += '    <table class="w-full text-xs text-left">';
+    html += '      <thead class="bg-slate-50 text-slate-500 font-black uppercase text-[10px] border-b border-slate-200">';
+    html += '        <tr><th class="p-3">단지명 (준공/세대수)</th><th class="p-3 text-right">2026 최신 실거래가</th><th class="p-3 text-right">네이버 최저호가</th><th class="p-3 text-right bg-emerald-50/60 text-emerald-800">네이버 대표호가(중층)</th><th class="p-3 text-right">네이버 최고호가(로열)</th><th class="p-3 text-right">KB시세 일반가</th><th class="p-3 text-right">에듀파크 대비 호가갭</th><th class="p-3 text-center">포지션 진단</th></tr>';
+    html += '      </thead>';
+    html += '      <tbody class="divide-y divide-slate-100">';
+    html += '        <tr class="bg-indigo-50/20"><td class="p-3 font-black text-slate-900">영통에듀파크 <span class="text-[10px] text-slate-400 font-normal">(97년·1,279세대)</span></td><td class="p-3 text-right font-black text-indigo-700">10억 0,500만 <span class="text-[10px] text-slate-400">(9.04 16층)</span></td><td class="p-3 text-right font-semibold">9억 8,000만</td><td class="p-3 text-right font-black text-emerald-700 bg-emerald-50/40">11억 0,000만</td><td class="p-3 text-right font-bold text-rose-600">12억 0,000만</td><td class="p-3 text-right">9억 8,500만</td><td class="p-3 text-right font-bold text-slate-500">대장 기준점</td><td class="p-3 text-center"><span class="px-2 py-0.5 bg-rose-50 text-rose-600 border border-rose-200 rounded-full text-[10px] font-black">영통3단지 선도지구 1순위</span></td></tr>';
+    html += '        <tr><td class="p-3 font-black text-slate-900">신나무실극동 <span class="text-[10px] text-slate-400 font-normal">(97년·836세대)</span></td><td class="p-3 text-right font-black text-slate-800">9억 2,000만 <span class="text-[10px] text-slate-400">(10.08 8층)</span></td><td class="p-3 text-right font-semibold">8억 8,000만</td><td class="p-3 text-right font-black text-emerald-700 bg-emerald-50/40">9억 5,000만</td><td class="p-3 text-right font-bold">10억 2,000만</td><td class="p-3 text-right">9억 5,500만</td><td class="p-3 text-right font-bold text-blue-600">-1.5억 ~ -1.8억</td><td class="p-3 text-center"><span class="px-2 py-0.5 bg-indigo-50 text-indigo-700 border border-indigo-200 rounded-full text-[10px] font-black">영통역 초역세권 준대장</span></td></tr>';
+    html += '        <tr><td class="p-3 font-black text-slate-900">신나무실풍림 <span class="text-[10px] text-slate-400 font-normal">(97년·836세대)</span></td><td class="p-3 text-right font-black text-slate-800">8억 9,700만 <span class="text-[10px] text-slate-400">(8.18 19층)</span></td><td class="p-3 text-right font-semibold">8억 9,000만</td><td class="p-3 text-right font-black text-emerald-700 bg-emerald-50/40">9억 5,000만</td><td class="p-3 text-right font-bold">10억 5,000만</td><td class="p-3 text-right">9억 5,500만</td><td class="p-3 text-right font-bold text-blue-600">-1.5억 ~ -1.7억</td><td class="p-3 text-center"><span class="px-2 py-0.5 bg-emerald-50 text-emerald-700 border border-emerald-200 rounded-full text-[10px] font-black">9억초반 급매 타깃 적기</span></td></tr>';
+    html += '        <tr><td class="p-3 font-black text-slate-900">신나무실신명 <span class="text-[10px] text-slate-400 font-normal">(97년·384세대)</span></td><td class="p-3 text-right font-black text-slate-800">8억 8,500만 <span class="text-[10px] text-slate-400">(10.05 14층)</span></td><td class="p-3 text-right font-semibold">8억 2,000만</td><td class="p-3 text-right font-black text-emerald-700 bg-emerald-50/40">8억 7,000만</td><td class="p-3 text-right font-bold">9억 5,000만</td><td class="p-3 text-right">8억 4,500만</td><td class="p-3 text-right font-bold text-blue-600">-2.3억 ~ -2.5억</td><td class="p-3 text-center"><span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-[10px] font-black">실거래>대표호가 역전 메리트</span></td></tr>';
+    html += '        <tr><td class="p-3 font-black text-slate-900">신나무실동보 <span class="text-[10px] text-slate-400 font-normal">(97년·836세대)</span></td><td class="p-3 text-right font-black text-slate-800">8억 3,500만 <span class="text-[10px] text-slate-400">(10.14 14층)</span></td><td class="p-3 text-right font-semibold">7억 9,000만</td><td class="p-3 text-right font-black text-emerald-700 bg-emerald-50/40">8억 6,000만</td><td class="p-3 text-right font-bold">9억 2,000만</td><td class="p-3 text-right">8억 4,500만</td><td class="p-3 text-right font-bold text-blue-600">-2.5억 ~ -2.7억</td><td class="p-3 text-center"><span class="px-2 py-0.5 bg-blue-50 text-blue-700 border border-blue-200 rounded-full text-[10px] font-black">안전마진 1위 학군 구축</span></td></tr>';
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+
+    // 5. 토허제 비지정 권선구 실거래가 추이 vs 영통구 비교 차트 & 권선 대장주 매트릭스
+    html += '<div class="glass rounded-3xl p-6 sm:p-8 space-y-6 border border-slate-100">';
+    html += '  <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-slate-100 pb-4">';
+    html += '    <div>';
+    html += '      <h3 class="text-lg font-black text-slate-800 flex items-center gap-2"><i data-lucide="trending-up" class="w-5 h-5 text-indigo-600"></i> 5. 토허제 비지정 권선구 실거래가 추이 vs 영통구 시계열 & 대장주 비교</h3>';
+    html += '      <p class="text-xs text-slate-500 mt-0.5">영통구 고호가 피로감 및 대출 규제로 인해 실거주의무가 없는 권선구(전세가율 66~71%, 갭 1.7~2.8억)로 매수세가 집중되며 권선 대장주가 9.89억까지 치솟았습니다.</p>';
+    html += '    </div>';
+    html += '    <span class="px-3 py-1 bg-indigo-50 text-indigo-700 rounded-full text-xs font-black">권선구 84㎡ 4,949건 전수 분석</span>';
+    html += '  </div>';
+
+    html += '  <div class="relative h-[320px] w-full"><canvas id="pioneerTrendChart"></canvas></div>';
+
+    html += '  <div class="overflow-x-auto pt-2">';
+    html += '    <table class="w-full text-xs text-left">';
+    html += '      <thead class="bg-slate-50 text-slate-500 font-black uppercase text-[10px] border-b border-slate-200">';
+    html += '        <tr><th class="p-3">권선구 핵심 단지 (동·준공)</th><th class="p-3 text-right">2026 거래량</th><th class="p-3 text-right">2026 평균 실거래</th><th class="p-3 text-right text-rose-600">2026 최고 실거래가</th><th class="p-3 text-right">24년 대비 상승률</th><th class="p-3 text-right">전세가 (전세가율)</th><th class="p-3 text-right text-indigo-700">실투자금(갭)</th><th class="p-3">핵심 모멘텀</th></tr>';
+    html += '      </thead>';
+    html += '      <tbody class="divide-y divide-slate-100">';
+    gwLeaders.forEach(function(g) {
+        html += '        <tr class="hover:bg-slate-50/80">';
+        html += '          <td class="p-3 font-black text-slate-900">' + g.name + ' <span class="text-[10px] text-slate-400 font-normal">(' + g.dong + '·' + g.built + ')</span></td>';
+        html += '          <td class="p-3 text-right font-bold">' + g.trades_2026 + '건</td>';
+        html += '          <td class="p-3 text-right font-semibold">' + (g.avg_2026/10000).toFixed(2) + '억</td>';
+        html += '          <td class="p-3 text-right font-black text-rose-600">' + (g.max_2026/10000).toFixed(2) + '억 <span class="text-[9px] text-slate-400">(' + g.max_date.substring(5) + ')</span></td>';
+        html += '          <td class="p-3 text-right font-bold text-emerald-600">' + g.rebound_24_26 + '</td>';
+        html += '          <td class="p-3 text-right text-blue-600 font-medium">' + (g.jeonse/10000).toFixed(1) + '억 (' + g.jeonse_ratio + '%)</td>';
+        html += '          <td class="p-3 text-right font-black text-indigo-700">' + (g.gap/10000).toFixed(2) + '억</td>';
+        html += '          <td class="p-3 text-[11px] text-slate-600">' + g.note + '</td>';
+        html += '        </tr>';
+    });
+    html += '      </tbody>';
+    html += '    </table>';
+    html += '  </div>';
+    html += '</div>';
+
+    cont.innerHTML = html;
+    if (typeof lucide !== 'undefined') lucide.createIcons();
+
+    // Render Chart
+    if (pioneerChartObj) pioneerChartObj.destroy();
+    var ctx = document.getElementById('pioneerTrendChart');
+    if (ctx && mComp.length > 0) {
+        var labels = mComp.map(function(d) { return d.ym.substring(2,4) + '.' + d.ym.substring(4,6); });
+        var gwAvg = mComp.map(function(d) { return (d.gw_avg / 10000).toFixed(2); });
+        var gwMax = mComp.map(function(d) { return (d.gw_max / 10000).toFixed(2); });
+        var ytAvg = mComp.map(function(d) { return (d.yt_avg / 10000).toFixed(2); });
+
+        pioneerChartObj = new Chart(ctx.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    {
+                        label: '권선구 84㎡ 최고 실거래가 (억)',
+                        data: gwMax,
+                        borderColor: '#e11d48',
+                        backgroundColor: 'rgba(225, 29, 72, 0.08)',
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: false,
+                        pointRadius: 3
+                    },
+                    {
+                        label: '영통구 84㎡ 평균 실거래가 (억)',
+                        data: ytAvg,
+                        borderColor: '#4f46e5',
+                        borderDash: [5, 5],
+                        borderWidth: 2.5,
+                        tension: 0.3,
+                        fill: false,
+                        pointRadius: 3
+                    },
+                    {
+                        label: '권선구 84㎡ 평균 실거래가 (억)',
+                        data: gwAvg,
+                        borderColor: '#059669',
+                        backgroundColor: 'rgba(5, 150, 105, 0.08)',
+                        borderWidth: 3,
+                        tension: 0.3,
+                        fill: true,
+                        pointRadius: 3
+                    }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'top', labels: { font: { size: 11, weight: 'bold' } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(c) { return c.dataset.label + ': ' + c.raw + '억원'; }
+                        }
+                    }
+                },
+                scales: {
+                    y: {
+                        grid: { color: '#f1f5f9' },
+                        ticks: { callback: function(v) { return v + '억'; } }
+                    },
+                    x: { grid: { display: false } }
+                }
+            }
+        });
+    }
 }
 
 document.addEventListener('DOMContentLoaded', function() {

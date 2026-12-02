@@ -49,6 +49,9 @@ def run_checks():
     if "const INJECTED_ML_DATA =" not in js_content:
         print("[FAIL] INJECTED_ML_DATA zone missing from Javascript! ML Pipeline might have failed.")
         return False
+    if "const INJECTED_PIONEER_GWONSEON =" not in js_content:
+        print("[FAIL] INJECTED_PIONEER_GWONSEON zone missing from Javascript! upgrade_site_data.py might have been skipped.")
+        return False
         
     print("[PASS] Zones and definitions found.")
 
