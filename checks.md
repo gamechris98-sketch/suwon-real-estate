@@ -46,7 +46,7 @@
 
 ## 5. Decision & Learning Logging
 - 권선구(41113) 데이터 실시간 파이프라인 수립 및 비규제 풍선효과 분석 프레임워크 구축 완료.
-- 영구 기록 파일: `C:\Users\재영\.gemini\antigravity\scratch\00_master_brain\decisions\TRIAL_AND_ERROR_KNOWLEDGE.md`에 지식 자산화 기록 완료.
+- 영구 기록 파일: `../00_master_brain/decisions/TRIAL_AND_ERROR_KNOWLEDGE.md`에 지식 자산화 기록 완료.
 
 ---
 
@@ -206,3 +206,38 @@
 - `node --check real_estate_raw.js`: **PASS (rc=0)**
 - `index.html == suwon_real_estate.html`: **PASS (100% 동기화 일치)**
 - `python test_harness.py`: **5/5 ALL CHECKS PASSED**
+
+
+---
+
+# 📱 4차 업데이트: 모바일 가시성(Apple HIG) & 증분 파이프라인 업그레이드 검증 (2026-12-04 22:44 KST)
+
+## 1. Item Count Match
+- **수원 실거래 CSV (`suwon_real_estate.csv`)**: **11,738건** (증분 2개월 수집 적용, `202611~202612` 최신화).
+- **권선구 실거래 JSON (`gwonseon_trades_2024_2026.json`)**: **12,931건** (자동 증분 편입 완료).
+- **월별 비교 시계열 (`monthly_comparison.json`)**: **36개월** (`2024.01 ~ 2026.12`).
+- **모바일 전고점 카드 (`#peakCardsMobile`)**: 모니터링 **12개 단지** 카드 렌더링 확인.
+
+## 2. Numeric & Performance Verification
+- **전체 파이프라인 소요 시간 (`run_pipeline.py`)**: **21.5초** (수집 + 권선구 증분 + 동적 집계 + 리포트 재생성 + ML/DL 재학습 + 6단계 하네스).
+- **ML/DL 재학습 지표**: `RandomForest R² 0.8763` / `LightGBM R² 0.8884` / `PyTorch MLP R² 0.8419`.
+- **품질 하네스 (`test_harness.py`)**: **6/6 ALL CHECKS PASSED** (Check 6 모바일 HIG·PWA `manifest.json` 포함).
+
+## 3. Visual & Security Verification
+- **모바일(390×844) & 데스크톱(1440×900) 브라우저 검증**: 콘솔 에러 0건, `#mobileBottomNav` 및 `#mobileMoreSheet` 동작 확인, `overflow-x: clip` 및 GIS 카드 헤더 반응형 보정 적용 후 `index.html ≡ suwon_real_estate.html` 동기화 완료.
+- **API 키 보안**: `build_real_estate.py` 하드코딩 키 제거 및 Git 비추적 로컬 `.env` 이관 완료.
+
+
+---
+
+# 📈 5차 업데이트: 부동산 시장 가격 예측 시스템 (12개월 시계열 + 시나리오 + 금리 시뮬레이터) 검증 (2026-12-05 02:36 KST)
+
+## 1. 구현 내역
+- **시계열 가격 예측 엔진 (`ml_pipeline.py`)**: 최근 24개월 가중 감쇠 추세(Damped Trend) + 3종 ML/DL(LightGBM/RF/PyTorch MLP) 공정가치 평균회귀 결합, 12개월 향후 월별 예측(`2027.01~2027.12`), 3대 거시 시나리오(`Base`/`Bull`/`Bear`), 95% 신뢰구간 팬 밴드, Walk-Forward 백테스트 MAPE 및 영통·권선 권역 예측 구축.
+- **인터랙티브 예측 UI (`index.html` / `suwon_real_estate.html` `AI 가격 예측` 탭)**: 단지 선택기, `Base/Bull/Bear` 시나리오 토글, 기준금리 변동(`-1.0%p ~ +1.0%p`) 실시간 민감도 슬라이더, 4대 KPI 카드, 12개월 실측+12개월 예측 95% 신뢰구간 팬 차트(`#forecastFanChart`), 12개 단지 기대수익률 랭킹 테이블 구현.
+- **전고점 기준 통일 & GIS 폴백**: 2021~2022년 고점(`past_peak`) 기준 회복률 통일 및 로컬(`127.0.0.1`)용 Leaflet OpenStreetMap 자동 폴백 완료.
+
+## 2. 검증 결과
+- `python run_pipeline.py`: **EXIT 0 (SUCCESS)**
+- `python test_harness.py`: **6/6 ALL CHECKS PASSED** (`market_forecast` 12개 단지 × 12개월 검증 통과)
+- `node --check real_estate_data.js`: **PASS (오류 0건)**

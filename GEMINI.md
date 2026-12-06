@@ -7,15 +7,15 @@
 
 ## 2. Priority Domain Skills (Auto-Activate)
 Before executing complex tasks in this workspace, read and apply the relevant `SKILL.md`:
-- `real-estate-analyzer` (`C:/Users/재영/.gemini/antigravity/skills/real-estate-analyzer/SKILL.md`)
-- `data-storytelling` (`C:/Users/재영/.gemini/antigravity/skills/data-storytelling/SKILL.md`)
-- `html-page-architect` (`C:/Users/재영/.gemini/antigravity/skills/html-page-architect/SKILL.md`)
-- `playwright-web-scraper` (`C:/Users/재영/.gemini/antigravity/skills/playwright-web-scraper/SKILL.md`)
+- `real-estate-analyzer` (`~/.gemini/antigravity/skills/real-estate-analyzer/SKILL.md`)
+- `data-storytelling` (`~/.gemini/antigravity/skills/data-storytelling/SKILL.md`)
+- `html-page-architect` (`~/.gemini/antigravity/skills/html-page-architect/SKILL.md`)
+- `playwright-web-scraper` (`~/.gemini/antigravity/skills/playwright-web-scraper/SKILL.md`)
 
 ## 3. Gemini 4 Multi-Agent & Verification Gate
 - Use `invoke_subagent` (`Model: "inherit"`) for parallel research, multi-file generation, or independent QA review.
 - Apply the **ADU 5-Point Acceptance Gate** (item count match, numeric verification, file re-open check, unverified item separation, and `checks.md` logging) before declaring any task complete.
-- Log new trial-and-error breakthroughs to `C:\Users\재영\.gemini\antigravity\scratch\00_master_brain\decisions\TRIAL_AND_ERROR_KNOWLEDGE.md`.
+- Log new trial-and-error breakthroughs to `../00_master_brain/decisions/TRIAL_AND_ERROR_KNOWLEDGE.md`.
 
 
 ---

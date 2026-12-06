@@ -1,5 +1,10 @@
 <!DOCTYPE html>
-<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
+<meta name="theme-color" content="#F5F5F7">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="수원부동산">
+<link rel="manifest" href="manifest.json">
 <title>수원 부동산 모니터링 시스템 | 영통·망포·매교 실거래가 & 네이버 호가 AI 분석</title>
 <meta name="description" content="수원시 영통구·망포·매교 84㎡ 아파트 10개년 국토교통부 실거래가 및 네이버 층별 호가 AI/ML 적정 시세 예측 플랫폼">
 <meta name="keywords" content="수원 부동산, 수원 아파트 실거래가, 영통 아파트 시세, 망포동 실거래가, 매교역 푸르지오, 수원 84 아파트, 부동산 AI 예측">
@@ -29,70 +34,100 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script src="https://unpkg.com/lucide@latest"></script>
 <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-<!-- [2단계] Kakao Map API SDK 연동 (실제 사용자의 AppKey 혹은 상용 키 활용을 위한 모듈) -->
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<!-- [2단계] Kakao Map API SDK 연동 (도메인 미등록/오류 시 Leaflet OpenStreetMap 자동 폴백) -->
 <script type="text/javascript" src="https://dapi.kakao.com/v2/maps/sdk.js?appkey=db76f51d72650c4c01d3a6d5e11d4ee4&libraries=services"></script>
 <style>
 * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-html, body { overflow-x: hidden; width: 100%; position: relative; margin: 0; padding: 0; max-width: 100vw; }
-body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-serif;background:#f8fafc;scroll-behavior:smooth}
+html, body { overflow-x: clip; width: 100%; margin: 0; padding: 0; max-width: 100vw; }
+body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'SF Pro Display',system-ui,sans-serif;background:#F5F5F7;color:#1D1D1F;scroll-behavior:smooth;-webkit-font-smoothing:antialiased}
 .container { width: 100%; margin-left: auto; margin-right: auto; padding-left: 1rem; padding-right: 1rem; }
 @media (min-width: 1280px) { .container { max-width: 1280px; } }
-.glass{background:rgba(255,255,255,.92);backdrop-filter:blur(12px);border:1px solid #fff;box-shadow:0 4px 20px -5px rgba(0,0,0,.05)}
-.tab-a{color:#4f46e5;border-bottom:2px solid #4f46e5;font-weight:800}
-.tab-i{color:#94a3b8;border-bottom:2px solid transparent}
+.glass{background:rgba(255,255,255,0.88);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);border:1px solid rgba(0,0,0,0.06);box-shadow:0 4px 24px rgba(0,0,0,0.04)}
+.tab-a{color:#0071E3;border-bottom:2px solid #0071E3;font-weight:800}
+.tab-i{color:#86868B;border-bottom:2px solid transparent}
 .tb{padding:12px 16px;cursor:pointer;font-size:14px;transition:all 0.2s;white-space:nowrap;flex-shrink:0}
-.tb:hover:not(.tab-a){color:#6366f1;background:rgba(99,102,241,0.05)}
-.pb{padding:6px 14px;border-radius:8px;font-size:12px;cursor:pointer;transition:all .2s;font-weight:600}
-.pb.active{background:#4f46e5;color:#fff;box-shadow:0 4px 10px rgba(79,70,229,0.3)}
-.pb:not(.active){background:#f1f5f9;color:#64748b;border:1px solid #e2e8f0}
-@keyframes tabIn { from { opacity:0; transform:translateY(10px); } to { opacity:1; transform:translateY(0); } }
-.tab-fade { animation: tabIn 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.tb:hover:not(.tab-a){color:#0071E3;background:rgba(0,113,227,0.05)}
+.pb{padding:6px 14px;border-radius:10px;font-size:12px;cursor:pointer;transition:all .2s;font-weight:600;min-height:36px}
+.pb.active{background:#0071E3;color:#fff;box-shadow:0 4px 12px rgba(0,113,227,0.28)}
+.pb:not(.active){background:#FFFFFF;color:#6E6E73;border:1px solid rgba(0,0,0,0.08)}
+@keyframes tabIn { from { opacity:0; transform:translateY(8px); } to { opacity:1; transform:translateY(0); } }
+.tab-fade { animation: tabIn 0.3s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
 .no-scrollbar::-webkit-scrollbar { display: none; }
 .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 .nav-container { position: relative; }
 .nav-container::after { 
     content: ''; position: absolute; right: 0; top: 0; bottom: 0; width: 40px; 
-    background: linear-gradient(to right, transparent, rgba(255,255,255,0.9)); 
+    background: linear-gradient(to right, transparent, rgba(255,255,255,0.92)); 
     pointer-events: none; z-index: 10; 
 }
 @media (min-width: 1024px) { .nav-container::after { display: none; } }
 
-/* 모바일 전용 가독성 및 UI 최적화 */
-@media (max-width: 640px) {
-    .container { padding-left: 0.75rem; padding-right: 0.75rem; }
-    .glass { padding: 1rem !important; border-radius: 1.25rem !important; }
+/* Apple HIG 모바일 전용 가시성·타이포그래피·터치 타겟 최적화 */
+@media (max-width: 767px) {
+    body { padding-bottom: calc(82px + env(safe-area-inset-bottom)); }
+    .container { padding-left: 0.875rem; padding-right: 0.875rem; }
+    .glass { padding: 1.125rem !important; border-radius: 18px !important; }
     .tab-page { padding-top: 1rem !important; padding-bottom: 1.5rem !important; }
-    h1 { font-size: 1.125rem !important; }
-    h2 { font-size: 1rem !important; }
-    h3 { font-size: 0.95rem !important; }
-    
-    /* 모바일 테이블 터치 스크롤 힌트 및 폰트 크기 보정 */
+    h1 { font-size: 1.0625rem !important; line-height: 1.3 !important; }
+    h2 { font-size: 1.0625rem !important; line-height: 1.35 !important; }
+    h3 { font-size: 0.975rem !important; line-height: 1.35 !important; }
+
+    /* 극소형 폰트(8~11px) 모바일 가독성 하한선 강제 보정 (최소 12px) */
+    [class*="text-[8px]"], [class*="text-[9px]"], [class*="text-[10px]"], [class*="text-[11px]"] {
+        font-size: 12px !important;
+        line-height: 1.45 !important;
+    }
+
+    /* 터치 타겟 Apple HIG 최소 40~44px 확보 */
+    button:not(.mb-nav-btn):not(.compact-btn), select, input[type="number"], input[type="text"] {
+        min-height: 40px;
+    }
+
+    /* 모바일 지도·차트 높이 최적화 */
+    #kakaoDashboardMap { height: 250px !important; }
+    .h-\[320px\] { height: 250px !important; }
+    .h-\[300px\] { height: 240px !important; }
+
+    /* 모바일 테이블 첫 번째 열(단지명) 고정 + 터치 스크롤 */
     .overflow-x-auto {
         -webkit-overflow-scrolling: touch;
-        border-radius: 0.75rem;
+        border-radius: 12px;
+        position: relative;
     }
-    table { font-size: 0.75rem !important; min-width: 600px; }
-    table th, table td { padding: 0.5rem 0.5rem !important; }
-    
+    table { font-size: 12.5px !important; min-width: 560px; }
+    table th, table td { padding: 0.625rem 0.5rem !important; }
+    table th:first-child, table td:first-child {
+        position: sticky;
+        left: 0;
+        background: rgba(255,255,255,0.97);
+        z-index: 2;
+        box-shadow: 2px 0 6px rgba(0,0,0,0.04);
+    }
+    table thead th:first-child { background: #F5F5F7; z-index: 3; }
+
     /* 모바일 단지 카드 터치 패딩 최적화 */
-    .group.cursor-pointer {
-        padding: 1.125rem !important;
-    }
+    .group.cursor-pointer { padding: 1.125rem !important; }
 }
+.mb-nav-btn { color: #86868B; transition: color 0.15s ease, transform 0.15s ease; }
+.mb-nav-btn.mb-active { color: #0071E3; font-weight: 700; }
+.mb-nav-btn:active { transform: scale(0.94); }
 </style>
 <script src="real_estate_data.js"></script>
-</head><body class="text-slate-800 antialiased min-h-screen flex flex-col">
-<div class="sticky top-0 z-50 shadow-lg bg-white/80 backdrop-blur-md w-full overflow-hidden">
-<header class="bg-gradient-to-r from-indigo-700 via-indigo-600 to-violet-700 text-white border-b border-white/10 w-full overflow-hidden">
-<div class="flex justify-between items-center px-4 py-3.5">
-<div class="flex items-center gap-3 cursor-pointer" onclick="switchTab('dash')"><div class="p-2 bg-white/10 rounded-lg backdrop-blur-sm"><i data-lucide="building-2" class="w-6 h-6 text-white"></i></div><div><h1 class="text-lg font-black tracking-tight">수원 부동산 모니터링</h1><p class="text-[10px] font-medium text-indigo-100/80">망포·영통·매교 | 84㎡ 국민평수 기준</p></div></div>
-<div class="flex items-center gap-3">
-<div class="hidden sm:flex text-[10px] bg-indigo-500/20 px-3 py-1.5 rounded-full border border-white/10 items-center gap-2 backdrop-blur-sm"><span class="w-1.5 h-1.5 bg-emerald-400 rounded-full animate-pulse"></span><span id="updateTime">데이터 연결 중...</span></div>
+</head><body class="text-[#1D1D1F] antialiased min-h-screen flex flex-col">
+<div class="sticky top-0 z-40 bg-white/85 backdrop-blur-xl border-b border-black/[0.06] w-full overflow-hidden">
+<header class="w-full overflow-hidden">
+<div class="max-w-7xl mx-auto flex justify-between items-center px-4 py-3">
+<div class="flex items-center gap-2.5 cursor-pointer" onclick="switchTab('dash')">
+<div class="p-2 bg-[#0071E3] rounded-xl shadow-xs"><i data-lucide="building-2" class="w-5 h-5 text-white"></i></div>
+<div><h1 class="text-base sm:text-lg font-extrabold tracking-tight text-[#1D1D1F]">수원 부동산 모니터링</h1><p class="text-[11px] font-medium text-[#86868B]">망포·영통·매교·권선 | 84㎡ 국평 기준</p></div>
+</div>
+<div class="flex items-center gap-2">
+<div class="flex text-[11px] bg-[#F5F5F7] text-[#1D1D1F] px-2.5 py-1.5 rounded-full border border-black/[0.06] items-center gap-1.5 font-semibold"><span class="w-2 h-2 bg-[#34C759] rounded-full animate-pulse"></span><span id="updateTime" class="truncate max-w-[115px] sm:max-w-none">데이터 연결 중...</span></div>
 </div></div></header>
-<div class="nav-container w-full border-b border-slate-100 bg-white">
-<div class="md:hidden px-4 py-2.5 bg-slate-50 border-b border-slate-100 flex items-center gap-2">
-    <span class="text-xs font-bold text-slate-500 shrink-0 flex items-center gap-1"><i data-lucide="layers" class="w-3.5 h-3.5 text-indigo-600"></i> 바로가기:</span>
-    <select id="mobileTabSelect" onchange="switchTab(this.value)" class="flex-grow text-xs font-bold bg-white border border-slate-200 rounded-lg px-2.5 py-1.5 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-400">
+<div class="nav-container hidden md:block w-full border-t border-black/[0.05] bg-white/90">
+<div class="hidden"><select id="mobileTabSelect" onchange="switchTab(this.value)">
         <option value="dash">📊 대시보드</option>
         <option value="pioneer">🏗️ 선도지구 & 권선·영통 비교</option>
         <option value="jump">🚀 상급지 갈아타기(점프)</option>
@@ -103,8 +138,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
         <option value="calc">🧮 매수 계산기</option>
         <option value="news">📰 관련 뉴스룸</option>
         <option value="raw">📋 실거래 데이터</option>
-    </select>
-</div>
+    </select></div>
 <div class="relative flex items-center">
 <button onclick="scrollNavTabs(-180)" class="hidden sm:flex items-center justify-center w-7 h-7 rounded-full bg-white/90 border border-slate-200 shadow-sm text-slate-500 hover:text-indigo-600 absolute left-1 z-20 hover:bg-slate-50 transition-colors" title="이전 탭"><i data-lucide="chevron-left" class="w-4 h-4"></i></button>
 <div id="navTabsScroll" class="overflow-x-auto whitespace-nowrap no-scrollbar scroll-smooth flex items-center px-4 w-full">
@@ -114,7 +148,7 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
 <button onclick="switchTab('weekly')" id="t13" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all text-indigo-700 font-bold bg-indigo-50/60 rounded-xl my-1 border border-indigo-100/80"><i data-lucide="file-text" class="w-4 h-4 text-indigo-600"></i>주간 브리핑 레포트</button>
 <button onclick="switchTab('areagap')" id="t14" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all text-emerald-700 font-bold bg-emerald-50/60 rounded-xl my-1 border border-emerald-100/80"><i data-lucide="split" class="w-4 h-4 text-emerald-600"></i>평형·동별 갭 분석</button>
 <button onclick="switchTab('peak')" id="t4" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="trending-up" class="w-4 h-4"></i>전고점 비교</button>
-<button onclick="switchTab('ai')" id="t10" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="brain" class="w-4 h-4"></i>AI 멀티 에이전트</button>
+<button onclick="switchTab('ai')" id="t10" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all text-[#0071E3] font-bold bg-blue-50/70 rounded-xl my-1 border border-blue-200/80"><i data-lucide="brain" class="w-4 h-4 text-[#0071E3]"></i>AI 가격 예측</button>
 <button onclick="switchTab('calc')" id="t6" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="calculator" class="w-4 h-4"></i>매수 계산기</button>
 <button onclick="switchTab('news')" id="t11" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="newspaper" class="w-4 h-4"></i>관련 뉴스룸</button>
 <button onclick="switchTab('raw')" id="t2" class="tb tab-i flex items-center gap-2 py-4 px-4 text-sm transition-all"><i data-lucide="table" class="w-4 h-4"></i>실거래 데이터</button>
@@ -151,14 +185,14 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
 
 <!-- [2단계] Kakao Map GIS 지도 레이아웃 컨테이너 추가 -->
 <div class="glass rounded-3xl p-5 md:p-6 mb-6">
-    <div class="flex justify-between items-center mb-4">
+    <div class="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-2.5 mb-4">
         <div>
             <h3 class="text-sm font-black flex items-center gap-2 text-slate-800">
                 <i data-lucide="map" class="w-4 h-4 text-indigo-600"></i> GIS 수원 영통·망포·매교 실시간 모니터링 지도
             </h3>
             <p class="text-[10px] text-slate-400 mt-0.5">회복률에 따른 마커 자동 매핑 (빨강: 95% 이상 버블 | 주황: 80%~95% 보통 | 초록: 80% 미만 안심 매수)</p>
         </div>
-        <div class="flex items-center gap-2">
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
             <label class="inline-flex items-center cursor-pointer gap-1.5 text-[9px] font-bold text-slate-600 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-full hover:bg-indigo-100/50 transition-colors">
                 <input type="checkbox" id="subwayOverlayToggle" onchange="toggleSubwayOverlay(this.checked)" class="form-checkbox h-3 w-3 text-indigo-600 rounded border-slate-300 focus:ring-indigo-500">
                 <span>교통 호재 레이어 (인동선/트램/반경)</span>
@@ -258,7 +292,8 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
                 상세 분석 데이터 테이블
             </h3>
         </div>
-        <div class="overflow-x-auto">
+        <div id="peakCardsMobile" class="md:hidden space-y-3"></div>
+        <div class="hidden md:block overflow-x-auto">
             <table class="w-full text-sm">
                 <thead>
                     <tr class="bg-slate-50 text-slate-500 font-black uppercase text-[10px] tracking-tight">
@@ -353,6 +388,75 @@ body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,system-ui,sans-se
 </div>
 
 <div id="p10" class="tab-page container mx-auto px-4 py-6 max-w-7xl hidden space-y-6">
+    <!-- Apple HIG 부동산 시장 가격 예측 시스템 (12개월 시계열 + Bull/Base/Bear + 95% 신뢰구간 + 금리 시뮬레이터) -->
+    <div class="glass rounded-3xl p-5 sm:p-8 space-y-6">
+        <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 border-b border-black/[0.06] pb-5">
+            <div>
+                <div class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-blue-50 text-[#0071E3] text-xs font-extrabold mb-2">
+                    <span class="w-2 h-2 rounded-full bg-[#0071E3] animate-pulse"></span> Market Price Forecasting Engine v2.0
+                </div>
+                <h2 class="text-xl sm:text-2xl font-extrabold text-[#1D1D1F] tracking-tight">부동산 시장 가격 예측 시스템 (향후 12개월)</h2>
+                <p class="text-xs text-[#86868B] mt-1">10년 국토부 실거래 시계열(가중 감쇠 추세) + 3종 ML/DL 공정가치 앙상블 + 거시 시나리오·금리 탄성 시뮬레이터</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+                <select id="fcAptSelect" onchange="renderForecastView()" class="bg-white border border-black/10 rounded-xl px-3.5 py-2 text-sm font-bold text-[#1D1D1F] shadow-xs focus:outline-none focus:ring-2 focus:ring-[#0071E3]"></select>
+                <div class="inline-flex bg-[#F5F5F7] p-1 rounded-xl border border-black/[0.06]">
+                    <button id="fcScenBase" onclick="setForecastScenario('base')" class="compact-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0071E3] text-white">기본(Base)</button>
+                    <button id="fcScenBull" onclick="setForecastScenario('bull')" class="compact-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#6E6E73]">강세(Bull)</button>
+                    <button id="fcScenBear" onclick="setForecastScenario('bear')" class="compact-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#6E6E73]">보수(Bear)</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 거시 금리 변동 시뮬레이터 슬라이더 -->
+        <div class="bg-[#F5F5F7] rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3 border border-black/[0.05]">
+            <div class="space-y-0.5">
+                <div class="text-xs font-extrabold text-[#1D1D1F]">🏦 기준금리 변동 민감도 시뮬레이션 (<span id="fcRateLabel" class="text-[#0071E3]">0.00%p 동결</span>)</div>
+                <div class="text-[11px] text-[#86868B]">금리 -0.25%p 인하 시 연 +1.2% 상승 탄성, 인상 시 -1.2% 하방 압력 실시간 반영</div>
+            </div>
+            <div class="flex items-center gap-3 sm:w-72">
+                <span class="text-xs font-bold text-emerald-600 shrink-0">-1.0%p</span>
+                <input id="fcRateDelta" type="range" min="-1.0" max="1.0" step="0.25" value="0" oninput="renderForecastView()" class="w-full accent-[#0071E3] cursor-pointer">
+                <span class="text-xs font-bold text-rose-600 shrink-0">+1.0%p</span>
+            </div>
+        </div>
+
+        <!-- 4대 핵심 예측 KPI 카드 -->
+        <div id="fcKpiGrid" class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4"></div>
+
+        <!-- 12개월 실측 + 12개월 미래 예측 & 95% 신뢰구간 팬 차트 -->
+        <div class="bg-white rounded-2xl p-4 sm:p-5 border border-black/[0.06]">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
+                <h3 id="fcChartTitle" class="text-sm sm:text-base font-extrabold text-[#1D1D1F]">12개월 실거래 추이 및 향후 12개월 가격 예측 (95% 신뢰구간)</h3>
+                <span id="fcSignalBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-extrabold bg-blue-50 text-[#0071E3]"></span>
+            </div>
+            <div class="relative h-[280px] sm:h-[340px] w-full"><canvas id="forecastFanChart"></canvas></div>
+            <p class="text-[11px] text-[#86868B] mt-3">* 점선: 95% 통계 신뢰구간(Upper/Lower Band) · 본 예측은 과거 실거래 시계열과 ML 앙상블 기반 참고 지표이며 투자 판단의 최종 책임은 본인에게 있습니다.</p>
+        </div>
+
+        <!-- 12개 단지 12개월 기대수익률 랭킹 -->
+        <div class="space-y-3">
+            <h3 class="text-sm sm:text-base font-extrabold text-[#1D1D1F]">📊 수원 핵심 12개 단지 12개월 예상가 & 기대수익률 랭킹 (단지 클릭 시 차트 전환)</h3>
+            <div class="overflow-x-auto bg-white rounded-2xl border border-black/[0.06]">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-[#F5F5F7] text-[#86868B] text-xs font-bold">
+                        <tr>
+                            <th class="px-3 py-3">단지명</th>
+                            <th class="px-3 py-3 text-right">현재가</th>
+                            <th class="px-3 py-3 text-right">3개월 예상</th>
+                            <th class="px-3 py-3 text-right">6개월 예상</th>
+                            <th class="px-3 py-3 text-right">12개월 예상</th>
+                            <th class="px-3 py-3 text-right">기대수익률</th>
+                            <th class="px-3 py-3 text-right">백테스트 오차</th>
+                            <th class="px-3 py-3 text-center">예측 시그널</th>
+                        </tr>
+                    </thead>
+                    <tbody id="fcRankBody" class="divide-y divide-black/[0.05]"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
     <div class="glass rounded-3xl p-8 space-y-8">
         <!-- Header -->
         <div class="flex flex-col md:flex-row md:justify-between md:items-center gap-4 border-b border-slate-100 pb-6">
@@ -1132,6 +1236,37 @@ function renderPeakAnalysis(){
         colors.push(a.c);
     });
     b.innerHTML=h;
+
+    // 모바일 전용 전고점 비교 컴팩트 카드 뷰 (14컬럼 가로 스크롤 대체)
+    var mc = document.getElementById('peakCardsMobile');
+    if (mc) {
+        var mh = '';
+        A.forEach(function(a) {
+            var d = data[a.id]; if (!d) return;
+            var pastPeakVal = d.past_peak || d.hist_peak || d.recent_peak || d.curr || 0;
+            var rPast = pastPeakVal > 0 ? Math.round((d.curr / pastPeakVal) * 100) : (d.ratio || 0);
+            var baseAsk = d.naver_asking || d.curr || 0;
+            var askLow = d.ask_low || Math.round(baseAsk * 0.97);
+            var askHigh = d.ask_high || Math.round(baseAsk * 1.03);
+            var jeonseVal = d.jeonse || Math.round((d.curr || 0) * 0.63);
+            var gapPrice = d.gap_price || (baseAsk - jeonseVal);
+            var badgeCls = rPast >= 95 ? 'bg-rose-50 text-rose-600 border-rose-200' : rPast >= 80 ? 'bg-amber-50 text-amber-700 border-amber-200' : 'bg-emerald-50 text-emerald-700 border-emerald-200';
+            mh += '<div class="bg-white rounded-2xl p-4 border border-black/[0.06] shadow-xs space-y-3">';
+            mh += '<div class="flex items-start justify-between gap-2">';
+            mh += '<div><span class="text-xs font-semibold text-[#86868B]">' + a.dn + '</span><h4 class="text-base font-extrabold text-[#1D1D1F]">' + a.nm + '</h4></div>';
+            mh += '<span class="px-2.5 py-1 rounded-full text-xs font-extrabold border ' + badgeCls + '">회복 ' + rPast + '%</span>';
+            mh += '</div>';
+            mh += '<div class="grid grid-cols-2 gap-2.5 bg-[#F5F5F7] rounded-xl p-3 text-xs">';
+            mh += '<div><span class="text-[#86868B] block">최근 실거래</span><strong class="text-sm font-extrabold text-[#1D1D1F]">' + ((d.curr || 0) / 10000).toFixed(2) + '억</strong></div>';
+            mh += '<div><span class="text-[#86868B] block">과거 전고점</span><strong class="text-sm font-extrabold text-[#0071E3]">' + (pastPeakVal > 0 ? (pastPeakVal / 10000).toFixed(2) + '억' : '-') + '</strong></div>';
+            mh += '<div><span class="text-[#86868B] block">호가 밴드</span><strong class="font-bold text-emerald-700">' + (askLow / 10000).toFixed(1) + '~' + (askHigh / 10000).toFixed(1) + '억</strong></div>';
+            mh += '<div><span class="text-[#86868B] block">실질 갭투자금</span><strong class="font-bold text-purple-700">' + (gapPrice / 10000).toFixed(1) + '억</strong></div>';
+            mh += '</div>';
+            mh += '<button onclick="openPriceAnalysisModal(\'' + a.id + '\')" class="w-full py-2.5 bg-[#0071E3] text-white text-xs font-bold rounded-xl">상세 가격 평가 보기</button>';
+            mh += '</div>';
+        });
+        mc.innerHTML = mh;
+    }
     
     if(window.recChartObj) window.recChartObj.destroy();
     var ctx = document.getElementById('recoveryChart');
@@ -1494,10 +1629,44 @@ function initKakaoMapGIS() {
     if (!container) return;
     
     if (typeof kakao === 'undefined' || typeof kakao.maps === 'undefined') {
+        // Kakao Map 도메인 제한(예: 127.0.0.1 로컬) 시 Leaflet OpenStreetMap 자동 폴백
+        if (typeof L !== 'undefined') {
+            if (window.leafletMapObj) {
+                setTimeout(function() { window.leafletMapObj.invalidateSize(); }, 100);
+                return;
+            }
+            container.innerHTML = '';
+            var lmap = L.map(container, { zoomControl: true }).setView([37.2515, 127.0515], 13);
+            window.leafletMapObj = lmap;
+            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                attribution: '&copy; OpenStreetMap',
+                maxZoom: 18
+            }).addTo(lmap);
+            var adAll = typeof INJECTED_ANALYSIS_DATA !== 'undefined' ? INJECTED_ANALYSIS_DATA : {};
+            for (var aid in APT_COORDINATES) {
+                var c = APT_COORDINATES[aid];
+                var d = adAll[aid] || {};
+                var ratio = d.ratio || 0;
+                var col = ratio >= 95 ? '#ef4444' : ratio >= 80 ? '#f59e0b' : '#10b981';
+                var currTxt = d.curr ? (d.curr / 10000).toFixed(2) + '억' : '-';
+                var peakTxt = d.past_peak ? (d.past_peak / 10000).toFixed(2) + '억' : '-';
+                L.circleMarker([c.lat, c.lng], {
+                    radius: 9, fillColor: col, color: '#ffffff', weight: 2.5, opacity: 1, fillOpacity: 0.92
+                }).addTo(lmap).bindPopup(
+                    '<div style="font-family:Pretendard,sans-serif;min-width:155px">' +
+                    '<div style="font-weight:800;font-size:13px;color:#1D1D1F;margin-bottom:4px">' + c.nm + '</div>' +
+                    '<div style="font-size:12px;color:#334155">최근 실거래: <b>' + currTxt + '</b></div>' +
+                    '<div style="font-size:12px;color:#64748b">21~22 전고점: ' + peakTxt + '</div>' +
+                    '<div style="font-size:12px;font-weight:800;color:' + col + ';margin-top:2px">전고점 대비 ' + ratio + '%</div>' +
+                    '</div>'
+                );
+            }
+            return;
+        }
         container.innerHTML = '<div class="absolute inset-0 flex flex-col items-center justify-center bg-slate-100 p-6 text-center text-slate-500 z-10">' +
                               '  <div class="p-3 bg-red-50 text-red-500 rounded-full mb-3"><i data-lucide="map-pin-off" class="w-8 h-8"></i></div>' +
-                              '  <h4 class="text-xs font-black text-slate-700 mb-1">Kakao Map API 로드 실패</h4>' +
-                              '  <p class="text-[10px] max-w-xs leading-relaxed text-slate-400">카카오 개발자 센터에서 <b>앱 키(AppKey)</b>를 확인하거나, 플랫폼 설정에 현재 도메인(<b>' + window.location.hostname + '</b>)이 허용 등록되었는지 확인해 주세요.</p>' +
+                              '  <h4 class="text-xs font-black text-slate-700 mb-1">지도 엔진 로드 대기 중</h4>' +
+                              '  <p class="text-[10px] max-w-xs leading-relaxed text-slate-400">네트워크 연결 상태를 확인해 주세요.</p>' +
                               '</div>';
         if (typeof lucide !== 'undefined') lucide.createIcons();
         return;
@@ -1581,7 +1750,7 @@ function switchTab(t){
         'timing': {btn: 't7', page: 'p7', func: renderTimingAnalysis, title: '매수 타이밍'},
         'rank': {btn: 't8', page: 'p8', func: renderRankAnalysis, title: '종합 점수'},
         'supply': {btn: 't9', page: 'p9', func: renderSupplyAnalysis, title: '공급 분석'},
-        'ai': {btn: 't10', page: 'p10', func: initAiTab, title: 'AI 멀티 에이전트', requiresRaw: true},
+        'ai': {btn: 't10', page: 'p10', func: initAiTab, title: 'AI 가격 예측'},
         'weekly': {btn: 't13', page: 'p13', func: renderWeeklyReportTab, title: '주간 브리핑 레포트'},
         'areagap': {btn: 't14', page: 'p14', func: renderAreaGapTab, title: '평형·동별 갭 분석'},
         'news': {btn: 't11', page: 'p11', func: renderNewsTab, title: '관련 뉴스룸'},
@@ -1615,11 +1784,18 @@ function switchTab(t){
     btn.classList.add('tab-a');
     btn.classList.remove('tab-i');
 
-    // 모바일 드롭다운 셀렉트 동기화
+    // 모바일 드롭다운 셀렉트 & 하단 고정 탭바 동기화
     var mobileSelect = document.getElementById('mobileTabSelect');
     if (mobileSelect && mobileSelect.value !== t) {
         mobileSelect.value = t;
     }
+    var primaryTabs = ['dash', 'pioneer', 'jump', 'weekly'];
+    document.querySelectorAll('.mb-nav-btn').forEach(function(el) { el.classList.remove('mb-active'); });
+    var activeMb = document.getElementById('mb-' + (primaryTabs.indexOf(t) >= 0 ? t : 'more'));
+    if (activeMb) activeMb.classList.add('mb-active');
+    var moreSheet = document.getElementById('mobileMoreSheet');
+    if (moreSheet) moreSheet.classList.add('hidden');
+    if (window.innerWidth < 768) { window.scrollTo({ top: 0, behavior: 'smooth' }); }
 
     // 활성화된 탭 버튼을 가로 스크롤 영역 중앙으로 자동 스크롤
     try {
@@ -2908,6 +3084,169 @@ function initAiTab() {
         A.forEach(a => { var o=document.createElement('option'); o.value=a.id; o.text=a.dn+' '+a.nm; sel.add(o); });
         syncAiAptPresets();
     }
+    initForecastDashboard();
+}
+
+var currentForecastScenario = 'base';
+var forecastFanChartObj = null;
+
+function setForecastScenario(scen) {
+    currentForecastScenario = scen;
+    ['base', 'bull', 'bear'].forEach(function(s) {
+        var b = document.getElementById('fcScen' + s.charAt(0).toUpperCase() + s.slice(1));
+        if (!b) return;
+        if (s === scen) {
+            b.className = 'compact-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[#0071E3] text-white';
+        } else {
+            b.className = 'compact-btn px-3 py-1.5 rounded-lg text-xs font-bold text-[#6E6E73]';
+        }
+    });
+    renderForecastView();
+}
+
+function initForecastDashboard() {
+    var fcSel = document.getElementById('fcAptSelect');
+    if (fcSel && fcSel.options.length === 0) {
+        A.forEach(function(a) {
+            var o = document.createElement('option');
+            o.value = a.id;
+            o.text = a.dn + ' ' + a.nm;
+            fcSel.add(o);
+        });
+        fcSel.value = 'yeongtong_edupark';
+    }
+    renderForecastView();
+}
+
+function renderForecastView() {
+    if (typeof INJECTED_ML_DATA === 'undefined' || !INJECTED_ML_DATA.market_forecast) return;
+    var mf = INJECTED_ML_DATA.market_forecast;
+    var fcSel = document.getElementById('fcAptSelect');
+    var aid = (fcSel && fcSel.value) ? fcSel.value : 'yeongtong_edupark';
+    var fc = mf.complexes[aid];
+    if (!fc) return;
+    var aptObj = A.find(function(x) { return x.id === aid; }) || { nm: aid, dn: '' };
+    var ad = (typeof INJECTED_ANALYSIS_DATA !== 'undefined' && INJECTED_ANALYSIS_DATA[aid]) ? INJECTED_ANALYSIS_DATA[aid] : {};
+    var currP = ad.curr || fc.history_12m[fc.history_12m.length - 1] || 70000;
+    var pastPeak = ad.past_peak || ad.hist_peak || currP;
+
+    var rateDelta = parseFloat((document.getElementById('fcRateDelta') || { value: 0 }).value) || 0;
+    var rateLbl = document.getElementById('fcRateLabel');
+    if (rateLbl) {
+        rateLbl.innerText = rateDelta === 0 ? '0.00%p 동결' : (rateDelta > 0 ? '+' + rateDelta.toFixed(2) + '%p 인상' : rateDelta.toFixed(2) + '%p 인하');
+    }
+
+    // 금리 변동 탄성 적용: -0.25%p 당 12개월 +1.2% (월별 선형 반영)
+    var baseArr = fc[currentForecastScenario] || fc.base;
+    var adjArr = baseArr.map(function(v, idx) {
+        var mult = 1.0 + (-rateDelta * 0.048) * ((idx + 1) / 12.0);
+        return Math.round(v * mult);
+    });
+    var upperArr = fc.ci_upper.map(function(v, idx) {
+        var delta = adjArr[idx] - fc.base[idx];
+        return Math.round(v + delta);
+    });
+    var lowerArr = fc.ci_lower.map(function(v, idx) {
+        var delta = adjArr[idx] - fc.base[idx];
+        return Math.max(10000, Math.round(v + delta));
+    });
+
+    var p3 = adjArr[2], p6 = adjArr[5], p12 = adjArr[11];
+    var r3 = ((p3 - currP) / currP * 100).toFixed(1);
+    var r6 = ((p6 - currP) / currP * 100).toFixed(1);
+    var r12 = ((p12 - currP) / currP * 100).toFixed(1);
+    var peak12 = pastPeak > 0 ? (p12 / pastPeak * 100).toFixed(1) : '100.0';
+
+    var kpiEl = document.getElementById('fcKpiGrid');
+    if (kpiEl) {
+        var fmtPct = function(v) { return (parseFloat(v) >= 0 ? '+' : '') + v + '%'; };
+        var clrPct = function(v) { return parseFloat(v) >= 0 ? 'text-[#34C759]' : 'text-rose-600'; };
+        kpiEl.innerHTML =
+            '<div class="bg-white rounded-2xl p-4 border border-black/[0.06]"><span class="text-xs font-bold text-[#86868B]">3개월 예상가</span><div class="text-lg sm:text-xl font-extrabold text-[#1D1D1F] mt-1">' + (p3/10000).toFixed(2) + '억</div><span class="text-xs font-extrabold ' + clrPct(r3) + '">현재 대비 ' + fmtPct(r3) + '</span></div>' +
+            '<div class="bg-white rounded-2xl p-4 border border-black/[0.06]"><span class="text-xs font-bold text-[#86868B]">6개월 예상가</span><div class="text-lg sm:text-xl font-extrabold text-[#1D1D1F] mt-1">' + (p6/10000).toFixed(2) + '억</div><span class="text-xs font-extrabold ' + clrPct(r6) + '">현재 대비 ' + fmtPct(r6) + '</span></div>' +
+            '<div class="bg-white rounded-2xl p-4 border border-blue-200 bg-blue-50/30"><span class="text-xs font-bold text-[#0071E3]">12개월 예상가</span><div class="text-lg sm:text-xl font-extrabold text-[#0071E3] mt-1">' + (p12/10000).toFixed(2) + '억</div><span class="text-xs font-extrabold ' + clrPct(r12) + '">' + fmtPct(r12) + ' (전고점 ' + peak12 + '%)</span></div>' +
+            '<div class="bg-white rounded-2xl p-4 border border-black/[0.06]"><span class="text-xs font-bold text-[#86868B]">백테스트 오차 (MAPE)</span><div class="text-lg sm:text-xl font-extrabold text-[#1D1D1F] mt-1">' + fc.backtest_mape + '%</div><span class="text-xs font-semibold text-[#86868B]">LGBM R² ' + INJECTED_ML_DATA.lgb_r2 + '</span></div>';
+    }
+
+    var titleEl = document.getElementById('fcChartTitle');
+    if (titleEl) titleEl.innerText = aptObj.dn + ' ' + aptObj.nm + ' — 12개월 실측 + 향후 12개월 예측 (' + currentForecastScenario.toUpperCase() + ')';
+    var sigEl = document.getElementById('fcSignalBadge');
+    if (sigEl) sigEl.innerText = fc.signal;
+
+    // Fan Chart
+    var labels = mf.hist_labels.concat(mf.future_labels);
+    var histSeries = fc.history_12m.concat(new Array(12).fill(null));
+    var lastHist = fc.history_12m[fc.history_12m.length - 1];
+    var predSeries = new Array(11).fill(null).concat([lastHist]).concat(adjArr);
+    var upSeries = new Array(11).fill(null).concat([lastHist]).concat(upperArr);
+    var loSeries = new Array(11).fill(null).concat([lastHist]).concat(lowerArr);
+
+    var canvas = document.getElementById('forecastFanChart');
+    if (canvas) {
+        if (forecastFanChartObj) forecastFanChartObj.destroy();
+        forecastFanChartObj = new Chart(canvas.getContext('2d'), {
+            type: 'line',
+            data: {
+                labels: labels,
+                datasets: [
+                    { label: '95% 신뢰 상단', data: upSeries, borderColor: 'rgba(0,113,227,0.22)', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0, fill: false, tension: 0.3 },
+                    { label: '95% 신뢰 하단', data: loSeries, borderColor: 'rgba(0,113,227,0.22)', backgroundColor: 'rgba(0,113,227,0.08)', borderDash: [4, 4], borderWidth: 1.5, pointRadius: 0, fill: '-1', tension: 0.3 },
+                    { label: '최근 12개월 실거래', data: histSeries, borderColor: '#1D1D1F', borderWidth: 2.5, pointRadius: 3, pointBackgroundColor: '#1D1D1F', fill: false, tension: 0.3 },
+                    { label: '향후 12개월 예측 (' + currentForecastScenario.toUpperCase() + ')', data: predSeries, borderColor: '#0071E3', borderWidth: 3, pointRadius: 3.5, pointBackgroundColor: '#0071E3', fill: false, tension: 0.3 }
+                ]
+            },
+            options: {
+                responsive: true,
+                maintainAspectRatio: false,
+                interaction: { mode: 'index', intersect: false },
+                plugins: {
+                    legend: { position: 'top', labels: { boxWidth: 12, font: { size: 11 } } },
+                    tooltip: {
+                        callbacks: {
+                            label: function(ctx) {
+                                return ctx.raw !== null ? (ctx.dataset.label + ': ' + (ctx.raw / 10000).toFixed(2) + '억 (' + Number(ctx.raw).toLocaleString() + '만)') : '';
+                            }
+                        }
+                    }
+                },
+                scales: {
+                    y: { ticks: { callback: function(v) { return (v / 10000).toFixed(1) + '억'; } }, grid: { color: 'rgba(0,0,0,0.04)' } },
+                    x: { grid: { display: false }, ticks: { maxRotation: 45, minRotation: 0 } }
+                }
+            }
+        });
+    }
+
+    // Ranking Table
+    var rBody = document.getElementById('fcRankBody');
+    if (rBody) {
+        var rows = A.map(function(a) {
+            var f = mf.complexes[a.id];
+            var d = (typeof INJECTED_ANALYSIS_DATA !== 'undefined' && INJECTED_ANALYSIS_DATA[a.id]) ? INJECTED_ANALYSIS_DATA[a.id] : {};
+            if (!f) return null;
+            var cp = d.curr || f.history_12m[f.history_12m.length - 1] || 70000;
+            var arr = (f[currentForecastScenario] || f.base).map(function(v, idx) {
+                return Math.round(v * (1.0 + (-rateDelta * 0.048) * ((idx + 1) / 12.0)));
+            });
+            var ret12 = (arr[11] - cp) / cp * 100;
+            return { id: a.id, dn: a.dn, nm: a.nm, cp: cp, p3: arr[2], p6: arr[5], p12: arr[11], ret12: ret12, mape: f.backtest_mape, sig: f.signal };
+        }).filter(Boolean).sort(function(x, y) { return y.ret12 - x.ret12; });
+
+        rBody.innerHTML = rows.map(function(r) {
+            var activeCls = r.id === aid ? 'bg-blue-50/70' : 'hover:bg-[#F5F5F7]/70';
+            var rCls = r.ret12 >= 0 ? 'text-[#34C759] font-extrabold' : 'text-rose-600 font-extrabold';
+            return '<tr onclick="document.getElementById(\'fcAptSelect\').value=\'' + r.id + '\';renderForecastView();" class="cursor-pointer transition-colors ' + activeCls + '">' +
+                '<td class="px-3 py-3 font-bold text-[#1D1D1F]">' + r.nm + ' <span class="text-[11px] text-[#86868B] font-normal">' + r.dn + '</span></td>' +
+                '<td class="px-3 py-3 text-right font-semibold">' + (r.cp/10000).toFixed(2) + '억</td>' +
+                '<td class="px-3 py-3 text-right">' + (r.p3/10000).toFixed(2) + '억</td>' +
+                '<td class="px-3 py-3 text-right">' + (r.p6/10000).toFixed(2) + '억</td>' +
+                '<td class="px-3 py-3 text-right font-extrabold text-[#0071E3]">' + (r.p12/10000).toFixed(2) + '억</td>' +
+                '<td class="px-3 py-3 text-right ' + rCls + '">' + (r.ret12 >= 0 ? '+' : '') + r.ret12.toFixed(1) + '%</td>' +
+                '<td class="px-3 py-3 text-right text-[#86868B]">' + r.mape + '%</td>' +
+                '<td class="px-3 py-3 text-center"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold bg-[#F5F5F7] text-[#1D1D1F]">' + r.sig + '</span></td>' +
+                '</tr>';
+        }).join('');
+    }
 }
 
 function syncAiAptPresets() {
@@ -2927,16 +3266,16 @@ function syncAiAptPresets() {
     document.getElementById('aiBuyerTerms').value = 'none';
     document.getElementById('aiSellerTerms').value = 'none';
     
-    var sampleText = "중층, 3년 이내 화이트톤 수리 완료, 조용하고 전망 우수함, 내 전세 만기 1년 남음, 매도인 갈아타기 이사로 급함";
+    var sampleText = "중층, 3년 이내 화이트톤 수리 완료, 조용하고 전망 우수함, 이사 일정 조율 가능";
     
-    // 한양수자인 108동 401호(84m^2) 시세 분석을 위한 최적 특화 프리셋 자동 주입
+    // 단지별 일반 분석 프리셋 (특정 동·호수 배제)
     if (aptId === 'mangpo_sujain') {
-        document.getElementById('aiAskingPrice').value = 88000; // 8억 8천
-        document.getElementById('aiFloor').value = 'low';       // 401호 = 저층 (4층)
-        document.getElementById('aiRemodel').value = 'partial';  // 부분 수리 상태
-        document.getElementById('aiNoise').value = 'yes';        // 상가 소음 리스크 있음
-        document.getElementById('aiSellerTerms').value = 'move';  // 갈아타기 진행 중 (급함)
-        sampleText = "수원 망포동 영통한양수자인에듀파크 108동 401호 (84㎡). 등록호가 8억8천만원.\n4층 저층 매물로 앞쪽 상가 소음 애로사항이 다소 있고 화장실만 부분 수리되었습니다.\n매도인은 다음 집 갈아타기 계약 진행으로 계약금 및 잔금 회수가 매우 급한 상황입니다.";
+        document.getElementById('aiAskingPrice').value = 88000;
+        document.getElementById('aiFloor').value = 'low';
+        document.getElementById('aiRemodel').value = 'partial';
+        document.getElementById('aiNoise').value = 'yes';
+        document.getElementById('aiSellerTerms').value = 'move';
+        sampleText = "예시 매물(84㎡ 저층). 부분 수리 상태이며 주변 소음 요인 및 매도인 이사 일정을 고려한 협상 시뮬레이션 예시입니다.";
     }
     
     document.getElementById('aiCustomText').value = sampleText;
@@ -3656,14 +3995,14 @@ function runAgent4Analysis(apt, ad, askingPrice, floor, remodel, noise, buyerTer
         h += '      </div>';
         h += '    </div>';
         
-        // 한양수자인 (401호 현재 호가 비율)
+        // 한양수자인 (입력 호가 비율)
         var suAskRelPercent = (askingPrice / hillPrice * 100).toFixed(1);
         h += '    <div>';
-        h += '      <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1"><span>경고: 한양수자인 401호 (현재 호가)</span><span class="font-black text-red-500">' + (askingPrice/10000).toFixed(1) + '억 (' + suAskRelPercent + '%)</span></div>';
+        h += '      <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1"><span>경고: 한양수자인 (입력 호가)</span><span class="font-black text-red-500">' + (askingPrice/10000).toFixed(1) + '억 (' + suAskRelPercent + '%)</span></div>';
         h += '      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex">';
         h += '        <div class="bg-red-400 h-full" style="width: ' + suAskRelPercent + '%"></div>';
         h += '      </div>';
-        h += '      <span class="text-[9px] text-red-500/80 block mt-1 leading-relaxed">* 현재 401호 호가는 윗체급인 SKVIEW의 실거래 수준(' + skRelPercent + '%) 대비 97.7%까지 초근접하게 육박하여 체급 한계선을 무시하고 오버슈팅 중입니다.</span>';
+        h += '      <span class="text-[9px] text-red-500/80 block mt-1 leading-relaxed">* 현재 입력 호가는 윗체급인 SKVIEW의 실거래 수준(' + skRelPercent + '%) 대비 97.7%까지 초근접하게 육박하여 체급 한계선을 무시하고 오버슈팅 중입니다.</span>';
         h += '    </div>';
         
         h += '  </div>';
@@ -3693,11 +4032,11 @@ function runAgent4Analysis(apt, ad, askingPrice, floor, remodel, noise, buyerTer
         // 시나리오 B
         h += '    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">';
         h += '      <div class="flex justify-between items-center mb-2"><span class="font-black text-slate-800 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span>시나리오 B: 규제 횡보/조정 (확률 40%)</span><span class="text-[10px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full">대장 힐스 11.8억~12억 후퇴</span></div>';
-        h += '      <p class="text-[10.5px] text-slate-500 leading-relaxed mb-3">시장이 조정받으면 인테리어 거품이 빠르게 소멸합니다. 1층 매물이 8억 전후로 주저앉으며 401호 가치 또한 8억 초중반으로 동반 하락할 리스크가 큽니다.</p>';
+        h += '      <p class="text-[10.5px] text-slate-500 leading-relaxed mb-3">시장이 조정받으면 인테리어 거품이 빠르게 소멸합니다. 저층 매물이 8억 전후로 주저앉으며 대상 매물 가치 또한 8억 초중반으로 동반 하락할 리스크가 큽니다.</p>';
         h += '      <div class="flex justify-between items-center gap-2">';
         h += '        <span class="text-[9px] font-bold text-slate-400 uppercase">저층 기본형: 7.5억</span>';
         h += '        <div class="flex-1 bg-gradient-to-r from-slate-200 via-slate-300 to-slate-500 h-3 rounded-full relative">';
-        h += '          <div class="absolute -top-1 left-[80%] w-5 h-5 rounded-full bg-red-500 border-2 border-white shadow flex items-center justify-center text-[8px] font-bold text-white shrink-0" title="401호Asking">호가</div>';
+        h += '          <div class="absolute -top-1 left-[80%] w-5 h-5 rounded-full bg-red-500 border-2 border-white shadow flex items-center justify-center text-[8px] font-bold text-white shrink-0" title="입력 호가">호가</div>';
         h += '        </div>';
         h += '        <span class="text-[9px] font-bold text-slate-600 uppercase">로얄층 올수리: 8.4억</span>';
         h += '      </div>';
@@ -3939,7 +4278,6 @@ function renderWeeklyReportTab() {
     html += '  <div class="flex justify-between items-center border-b border-emerald-100 pb-3">';
     html += '    <h3 class="font-black text-slate-800 text-sm flex items-center gap-2"><i data-lucide="sparkles" class="w-4 h-4 text-emerald-600"></i> 이번 주 주목할 평형별 & 같은 동 갭 메우기(Gap) 포커스</h3>';
     html += '    <div class="flex items-center gap-2">';
-    html += '      <a href="edupark_report.html" target="_blank" class="text-xs font-bold text-indigo-700 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-200 hover:bg-indigo-100 flex items-center gap-1"><i data-lucide="file-check" class="w-3.5 h-3.5"></i> 에듀파크 336동 20층 정밀 레포트</a>';
     html += '      <button onclick="switchTab(\'areagap\')" class="text-xs font-bold text-emerald-700 hover:underline flex items-center gap-1">전체 보기 <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i></button>';
     html += '    </div>';
     html += '  </div>';
@@ -3953,8 +4291,8 @@ function renderWeeklyReportTab() {
     html += '      <p class="text-slate-500 text-[11px] leading-relaxed">신나무실극동(8.6억)/풍림(7.9억) 중앙값 8.3억 대비 에듀파크(7.6억)가 <b>-0.7억 저평가</b>되어 갭 메우기 유망.</p>';
     html += '    </div>';
     html += '    <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm space-y-2">';
-    html += '      <div class="flex justify-between items-center"><span class="font-black text-slate-800">영통에듀파크 (34평 20층)</span><span class="px-2 py-0.5 bg-amber-50 text-amber-700 rounded-full font-bold text-[10px]">🌟 영구 뻥뷰·탑층 리더</span></div>';
-    html += '      <p class="text-slate-500 text-[11px] leading-relaxed">앞 동 간섭 없는 <b>영구 뻥뷰+층간소음 0%</b> 극희소성. 9.8억 가계약 시 영통 구축 상단 견인.</p>';
+    html += '      <div class="flex justify-between items-center"><span class="font-black text-slate-800">영통에듀파크 (34평 고층)</span><span class="px-2 py-0.5 bg-amber-50 text-amber-700 rounded-full font-bold text-[10px]">🌟 영통 구축 상단 리더</span></div>';
+    html += '      <p class="text-slate-500 text-[11px] leading-relaxed">영통 학군·역세권 대단지 선호도를 바탕으로 <b>영통 구축 시세 상단</b>을 견인하는 핵심 지표 단지.</p>';
     html += '    </div>';
     html += '  </div>';
     html += '</div>';
@@ -4606,4 +4944,56 @@ document.addEventListener('DOMContentLoaded', function() {
     switchTab(h);
 });
 </script>
+<!-- Apple HIG 모바일 하단 고정 탭바 (md 미만 전용) -->
+<nav id="mobileBottomNav" class="md:hidden fixed bottom-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-xl border-t border-black/[0.08] px-2 pt-2" style="padding-bottom: calc(8px + env(safe-area-inset-bottom));">
+    <div class="grid grid-cols-5 gap-1 max-w-md mx-auto">
+        <button id="mb-dash" onclick="switchTab('dash')" class="mb-nav-btn mb-active flex flex-col items-center justify-center py-1 gap-0.5 rounded-xl">
+            <i data-lucide="layout-dashboard" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">대시보드</span>
+        </button>
+        <button id="mb-pioneer" onclick="switchTab('pioneer')" class="mb-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 rounded-xl">
+            <i data-lucide="flame" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">선도지구</span>
+        </button>
+        <button id="mb-jump" onclick="switchTab('jump')" class="mb-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 rounded-xl">
+            <i data-lucide="arrow-up-right-square" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">갈아타기</span>
+        </button>
+        <button id="mb-weekly" onclick="switchTab('weekly')" class="mb-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 rounded-xl">
+            <i data-lucide="file-text" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">브리핑</span>
+        </button>
+        <button id="mb-more" onclick="toggleMobileMoreSheet()" class="mb-nav-btn flex flex-col items-center justify-center py-1 gap-0.5 rounded-xl">
+            <i data-lucide="grid" class="w-5 h-5"></i>
+            <span class="text-[11px] font-semibold">더보기</span>
+        </button>
+    </div>
+</nav>
+
+<!-- 모바일 '더보기' Apple 스타일 바텀시트 -->
+<div id="mobileMoreSheet" class="md:hidden hidden fixed inset-0 z-50 bg-black/35 backdrop-blur-xs flex items-end" onclick="if(event.target===this) toggleMobileMoreSheet()">
+    <div class="w-full bg-white rounded-t-3xl p-5 shadow-2xl space-y-4" style="padding-bottom: calc(24px + env(safe-area-inset-bottom));">
+        <div class="w-10 h-1 bg-slate-300 rounded-full mx-auto"></div>
+        <div class="flex items-center justify-between">
+            <h3 class="text-base font-extrabold text-[#1D1D1F]">전체 분석 메뉴</h3>
+            <button onclick="toggleMobileMoreSheet()" class="compact-btn p-2 rounded-full bg-[#F5F5F7] text-[#86868B]"><i data-lucide="x" class="w-4 h-4"></i></button>
+        </div>
+        <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="switchTab('areagap')" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#F5F5F7] text-left font-bold text-sm text-[#1D1D1F]"><i data-lucide="split" class="w-4 h-4 text-[#0071E3]"></i>평형·동별 갭</button>
+            <button onclick="switchTab('peak')" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#F5F5F7] text-left font-bold text-sm text-[#1D1D1F]"><i data-lucide="trending-up" class="w-4 h-4 text-[#0071E3]"></i>전고점 비교</button>
+            <button onclick="switchTab('ai')" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#F5F5F7] text-left font-bold text-sm text-[#1D1D1F]"><i data-lucide="brain" class="w-4 h-4 text-[#0071E3]"></i>AI 가격 예측</button>
+            <button onclick="switchTab('calc')" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#F5F5F7] text-left font-bold text-sm text-[#1D1D1F]"><i data-lucide="calculator" class="w-4 h-4 text-[#0071E3]"></i>매수 계산기</button>
+            <button onclick="switchTab('news')" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#F5F5F7] text-left font-bold text-sm text-[#1D1D1F]"><i data-lucide="newspaper" class="w-4 h-4 text-[#0071E3]"></i>관련 뉴스룸</button>
+            <button onclick="switchTab('raw')" class="flex items-center gap-2.5 p-3.5 rounded-2xl bg-[#F5F5F7] text-left font-bold text-sm text-[#1D1D1F]"><i data-lucide="table" class="w-4 h-4 text-[#0071E3]"></i>실거래 데이터</button>
+        </div>
+        <a href="gwonseon_vs_yeongtong_report.html" class="block w-full text-center py-3 rounded-2xl bg-[#0071E3] text-white font-bold text-sm">권선 vs 영통 독립 리포트 열기</a>
+    </div>
+</div>
+<script>
+function toggleMobileMoreSheet() {
+    var el = document.getElementById('mobileMoreSheet');
+    if (el) el.classList.toggle('hidden');
+}
+</script>
 </body>
+</html>

@@ -1486,16 +1486,16 @@ function syncAiAptPresets() {
     document.getElementById('aiBuyerTerms').value = 'none';
     document.getElementById('aiSellerTerms').value = 'none';
     
-    var sampleText = "중층, 3년 이내 화이트톤 수리 완료, 조용하고 전망 우수함, 내 전세 만기 1년 남음, 매도인 갈아타기 이사로 급함";
+    var sampleText = "중층, 3년 이내 화이트톤 수리 완료, 조용하고 전망 우수함, 이사 일정 조율 가능";
     
-    // 한양수자인 108동 401호(84m^2) 시세 분석을 위한 최적 특화 프리셋 자동 주입
+    // 단지별 일반 분석 프리셋 (특정 동·호수 배제)
     if (aptId === 'mangpo_sujain') {
-        document.getElementById('aiAskingPrice').value = 88000; // 8억 8천
-        document.getElementById('aiFloor').value = 'low';       // 401호 = 저층 (4층)
-        document.getElementById('aiRemodel').value = 'partial';  // 부분 수리 상태
-        document.getElementById('aiNoise').value = 'yes';        // 상가 소음 리스크 있음
-        document.getElementById('aiSellerTerms').value = 'move';  // 갈아타기 진행 중 (급함)
-        sampleText = "수원 망포동 영통한양수자인에듀파크 108동 401호 (84㎡). 등록호가 8억8천만원.\n4층 저층 매물로 앞쪽 상가 소음 애로사항이 다소 있고 화장실만 부분 수리되었습니다.\n매도인은 다음 집 갈아타기 계약 진행으로 계약금 및 잔금 회수가 매우 급한 상황입니다.";
+        document.getElementById('aiAskingPrice').value = 88000;
+        document.getElementById('aiFloor').value = 'low';
+        document.getElementById('aiRemodel').value = 'partial';
+        document.getElementById('aiNoise').value = 'yes';
+        document.getElementById('aiSellerTerms').value = 'move';
+        sampleText = "예시 매물(84㎡ 저층). 부분 수리 상태이며 주변 소음 요인 및 매도인 이사 일정을 고려한 협상 시뮬레이션 예시입니다.";
     }
     
     document.getElementById('aiCustomText').value = sampleText;
@@ -2103,14 +2103,14 @@ function runAgent4Analysis(apt, ad, askingPrice, floor, remodel, noise, buyerTer
         h += '      </div>';
         h += '    </div>';
         
-        // 한양수자인 (401호 현재 호가 비율)
+        // 한양수자인 (입력 호가 비율)
         var suAskRelPercent = (askingPrice / hillPrice * 100).toFixed(1);
         h += '    <div>';
-        h += '      <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1"><span>경고: 한양수자인 401호 (현재 호가)</span><span class="font-black text-red-500">' + (askingPrice/10000).toFixed(1) + '억 (' + suAskRelPercent + '%)</span></div>';
+        h += '      <div class="flex justify-between text-[10px] font-bold text-slate-600 mb-1"><span>경고: 한양수자인 (입력 호가)</span><span class="font-black text-red-500">' + (askingPrice/10000).toFixed(1) + '억 (' + suAskRelPercent + '%)</span></div>';
         h += '      <div class="w-full bg-slate-100 h-2.5 rounded-full overflow-hidden flex">';
         h += '        <div class="bg-red-400 h-full" style="width: ' + suAskRelPercent + '%"></div>';
         h += '      </div>';
-        h += '      <span class="text-[9px] text-red-500/80 block mt-1 leading-relaxed">* 현재 401호 호가는 윗체급인 SKVIEW의 실거래 수준(' + skRelPercent + '%) 대비 97.7%까지 초근접하게 육박하여 체급 한계선을 무시하고 오버슈팅 중입니다.</span>';
+        h += '      <span class="text-[9px] text-red-500/80 block mt-1 leading-relaxed">* 현재 입력 호가는 윗체급인 SKVIEW의 실거래 수준(' + skRelPercent + '%) 대비 97.7%까지 초근접하게 육박하여 체급 한계선을 무시하고 오버슈팅 중입니다.</span>';
         h += '    </div>';
         
         h += '  </div>';
@@ -2140,11 +2140,11 @@ function runAgent4Analysis(apt, ad, askingPrice, floor, remodel, noise, buyerTer
         // 시나리오 B
         h += '    <div class="bg-white p-4 rounded-2xl border border-slate-100 shadow-sm">';
         h += '      <div class="flex justify-between items-center mb-2"><span class="font-black text-slate-800 flex items-center gap-1"><span class="w-2 h-2 rounded-full bg-slate-500"></span>시나리오 B: 규제 횡보/조정 (확률 40%)</span><span class="text-[10px] bg-slate-100 text-slate-600 font-bold px-2 py-0.5 rounded-full">대장 힐스 11.8억~12억 후퇴</span></div>';
-        h += '      <p class="text-[10.5px] text-slate-500 leading-relaxed mb-3">시장이 조정받으면 인테리어 거품이 빠르게 소멸합니다. 1층 매물이 8억 전후로 주저앉으며 401호 가치 또한 8억 초중반으로 동반 하락할 리스크가 큽니다.</p>';
+        h += '      <p class="text-[10.5px] text-slate-500 leading-relaxed mb-3">시장이 조정받으면 인테리어 거품이 빠르게 소멸합니다. 저층 매물이 8억 전후로 주저앉으며 대상 매물 가치 또한 8억 초중반으로 동반 하락할 리스크가 큽니다.</p>';
         h += '      <div class="flex justify-between items-center gap-2">';
         h += '        <span class="text-[9px] font-bold text-slate-400 uppercase">저층 기본형: 7.5억</span>';
         h += '        <div class="flex-1 bg-gradient-to-r from-slate-200 via-slate-300 to-slate-500 h-3 rounded-full relative">';
-        h += '          <div class="absolute -top-1 left-[80%] w-5 h-5 rounded-full bg-red-500 border-2 border-white shadow flex items-center justify-center text-[8px] font-bold text-white shrink-0" title="401호Asking">호가</div>';
+        h += '          <div class="absolute -top-1 left-[80%] w-5 h-5 rounded-full bg-red-500 border-2 border-white shadow flex items-center justify-center text-[8px] font-bold text-white shrink-0" title="입력 호가">호가</div>';
         h += '        </div>';
         h += '        <span class="text-[9px] font-bold text-slate-600 uppercase">로얄층 올수리: 8.4억</span>';
         h += '      </div>';
