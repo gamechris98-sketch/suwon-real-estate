@@ -1,0 +1,24 @@
+# yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
+language: "ko-KR"
+reviews:
+  profile: "chill"
+  high_level_summary: true
+  collapse_walkthrough: false
+  path_filters:
+    - "!gwonseon_trades_2024_2026.json"
+    - "!suwon_real_estate.csv"
+    - "!real_estate_data.js"
+    - "!real_estate_raw.js"
+    - "!monthly_comparison.json"
+  auto_review:
+    enabled: true
+    drafts: false
+  path_instructions:
+    - path: "**/*.py"
+      instructions: |
+        - 실거래가/매물 데이터 파싱 시 결측치(None/NaN), 문자열 콤마/단위 변환 예외 처리 누락을 점검하세요.
+        - 평당가·증감률·비율 계산에서 0 나눗셈(ZeroDivisionError) 및 부동소수점 반올림 오류를 확인하세요.
+        - 공공데이터 API 키, `.env` 시크릿이 코드나 로그에 노출되지 않는지 검사하세요.
+    - path: "**/*.{html,js,ts,tsx}"
+      instructions: |
+        - 차트/지도/비교 카드 UI 변경 시 대용량 단지 데이터 렌더링 성능 및 빈 데이터 폴백을 점검하세요.
